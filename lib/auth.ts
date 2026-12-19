@@ -1,13 +1,12 @@
+
 import "server-only";
 
-import { cookies } from "next/headers";
-import { createSessionToken } from "@/lib/auth-session";
+import { createClient } from "@/lib/supabase/server";
 
 export async function isAuthenticated() {
-  const cookieStore = await cookies();
-  const session = cookieStore.get("catat-kas-session");
+  const supabase = await createClient();
 
-  if (!session) return false;
+  const { data, error } = await supabase.auth.getClaims();
 
-  return session.value === createSessionToken();
+  return !error && !!data?.claims;
 }

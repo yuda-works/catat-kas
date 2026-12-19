@@ -1,12 +1,14 @@
-import { cookies } from "next/headers";
+
+import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 
-export async function POST() {
-  const cookieStore = await cookies();
+export async function POST(request: Request) {
+  const supabase = await createClient();
 
-  cookieStore.delete("catat-kas-session");
+  await supabase.auth.signOut();
 
   return NextResponse.redirect(
-    new URL("/login", process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000")
+    new URL("/login", request.url),
+    { status: 303 },
   );
 }
