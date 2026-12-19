@@ -10,51 +10,71 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { formatRupiah } from "@/lib/formatters";
 
-const summaries = [
-  {
-    title: "Sisa Hutang",
-    value: 0,
-    description: "Dari total hutang Rp0",
-    icon: ArrowDown,
-    color: "border-l-rose-500",
-    iconColor: "bg-rose-50 text-rose-600",
-  },
-  {
-    title: "Sisa Tagihan / Piutang",
-    value: 0,
-    description: "Dari total piutang Rp0",
-    icon: ArrowUp,
-    color: "border-l-blue-500",
-    iconColor: "bg-blue-50 text-blue-600",
-  },
-  {
-    title: "Net Posisi Aktif",
-    value: 0,
-    description: "Piutang - Hutang",
-    icon: Scale,
-    color: "border-l-indigo-500",
-    iconColor: "bg-indigo-50 text-indigo-600",
-  },
-  {
-    title: "Segera / Lewat Tempo",
-    value: 0,
-    description: "Perlu perhatian",
-    icon: Clock3,
-    color: "border-l-amber-500",
-    iconColor: "bg-amber-50 text-amber-600",
-    isCount: true,
-  },
-  {
-    title: "Total Sudah Dibayar",
-    value: 0,
-    description: "0 pelunasan tercatat",
-    icon: CircleCheck,
-    color: "border-l-emerald-500",
-    iconColor: "bg-emerald-50 text-emerald-600",
-  },
-];
+type SummaryCardsProps = {
+  remainingDebt: number;
+  totalDebt: number;
+  remainingReceivable: number;
+  totalReceivable: number;
+  netPosition: number;
+  dueCount: number;
+  totalPaid: number;
+  paymentCount: number;
+};
 
-export function SummaryCards() {
+export function SummaryCards({
+  remainingDebt,
+  totalDebt,
+  remainingReceivable,
+  totalReceivable,
+  netPosition,
+  dueCount,
+  totalPaid,
+  paymentCount,
+}: SummaryCardsProps) {
+  const summaries = [
+    {
+      title: "Sisa Utang",
+      value: remainingDebt,
+      description: `Dari total utang ${formatRupiah(totalDebt)}`,
+      icon: ArrowDown,
+      color: "border-l-rose-500",
+      iconColor: "bg-rose-50 text-rose-600",
+    },
+    {
+      title: "Sisa Tagihan / Piutang",
+      value: remainingReceivable,
+      description: `Dari total piutang ${formatRupiah(totalReceivable)}`,
+      icon: ArrowUp,
+      color: "border-l-blue-500",
+      iconColor: "bg-blue-50 text-blue-600",
+    },
+    {
+      title: "Net Posisi Aktif",
+      value: netPosition,
+      description: "Sisa piutang dikurangi sisa utang",
+      icon: Scale,
+      color: "border-l-indigo-500",
+      iconColor: "bg-indigo-50 text-indigo-600",
+    },
+    {
+      title: "Segera / Lewat Tempo",
+      value: dueCount,
+      description: "Jatuh tempo dalam 7 hari atau sudah lewat",
+      icon: Clock3,
+      color: "border-l-amber-500",
+      iconColor: "bg-amber-50 text-amber-600",
+      isCount: true,
+    },
+    {
+      title: "Total Sudah Dibayar",
+      value: totalPaid,
+      description: `${paymentCount} pembayaran tercatat`,
+      icon: CircleCheck,
+      color: "border-l-emerald-500",
+      iconColor: "bg-emerald-50 text-emerald-600",
+    },
+  ];
+
   return (
     <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
       {summaries.map((item) => {
@@ -72,7 +92,7 @@ export function SummaryCards() {
                 </p>
 
                 <p className="mt-2 text-xl font-bold tracking-tight">
-                  {item.isCount
+                  {"isCount" in item && item.isCount
                     ? item.value
                     : formatRupiah(item.value)}
                 </p>

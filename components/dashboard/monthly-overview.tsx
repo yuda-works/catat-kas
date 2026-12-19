@@ -21,13 +21,17 @@ import {
 
 import { formatRupiah } from "@/lib/formatters";
 
-const monthlyData: {
-  month: string;
-  hutang: number;
-  piutang: number;
-}[] = [];
+type MonthlyOverviewProps = {
+  monthlyData: {
+    month: string;
+    hutang: number;
+    piutang: number;
+  }[];
+};
 
-export function MonthlyOverview() {
+export function MonthlyOverview({
+  monthlyData,
+}: MonthlyOverviewProps) {
   return (
     <Card className="shadow-sm">
       <CardHeader>
@@ -35,7 +39,7 @@ export function MonthlyOverview() {
           Rekap Bulanan Berdasarkan Jatuh Tempo
         </CardTitle>
         <CardDescription>
-          Total nominal hutang dan tagihan per bulan jatuh tempo
+          Sisa nominal utang dan piutang berdasarkan bulan jatuh tempo
         </CardDescription>
       </CardHeader>
 
@@ -46,7 +50,8 @@ export function MonthlyOverview() {
               Belum ada data bulanan
             </p>
             <p className="text-xs text-muted-foreground">
-              Grafik akan tersedia setelah catatan keuangan ditambahkan.
+              Grafik akan tersedia setelah catatan dengan jatuh tempo
+              dan saldo belum lunas ditambahkan.
             </p>
           </div>
         ) : (
@@ -65,14 +70,12 @@ export function MonthlyOverview() {
                   }
                 />
                 <Tooltip
-                  formatter={(value) =>
-                    formatRupiah(Number(value))
-                  }
+                  formatter={(value) => formatRupiah(Number(value))}
                 />
                 <Line
                   type="monotone"
                   dataKey="hutang"
-                  name="Hutang"
+                  name="Sisa Utang"
                   stroke="#f43f5e"
                   strokeWidth={2}
                   dot={{ r: 3 }}
@@ -80,7 +83,7 @@ export function MonthlyOverview() {
                 <Line
                   type="monotone"
                   dataKey="piutang"
-                  name="Piutang"
+                  name="Sisa Piutang"
                   stroke="#2563eb"
                   strokeWidth={2}
                   dot={{ r: 3 }}

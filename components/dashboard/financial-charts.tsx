@@ -24,19 +24,19 @@ import {
 
 import { formatRupiah } from "@/lib/formatters";
 
-const comparisonData: {
-  name: string;
-  hutang: number;
-  piutang: number;
-}[] = [];
+type FinancialChartsProps = {
+  comparisonData: {
+    name: string;
+    hutang: number;
+    piutang: number;
+  }[];
+  statusData: {
+    name: string;
+    value: number;
+  }[];
+};
 
-const statusData: {
-  name: string;
-  value: number;
-  color: string;
-}[] = [];
-
-const COLORS = ["#2563eb", "#f43f5e", "#10b981", "#f59e0b"];
+const COLORS = ["#10b981", "#f59e0b"];
 
 function EmptyChart({ message }: { message: string }) {
   return (
@@ -49,29 +49,34 @@ function EmptyChart({ message }: { message: string }) {
         Belum ada data
       </p>
 
-      <p className="max-w-56 text-xs text-muted-foreground">
-        {message}
-      </p>
+      <p className="max-w-56 text-xs text-muted-foreground">{message}</p>
     </div>
   );
 }
 
-export function FinancialCharts() {
+export function FinancialCharts({
+  comparisonData,
+  statusData,
+}: FinancialChartsProps) {
+  const hasComparisonData = comparisonData.some(
+    (item) => item.hutang > 0 || item.piutang > 0,
+  );
+
   return (
     <section className="grid gap-4 lg:grid-cols-[1.8fr_1fr]">
       <Card className="shadow-sm">
         <CardHeader>
           <CardTitle className="text-sm">
-            Perbandingan Hutang vs Tagihan
+            Perbandingan Sisa Utang vs Piutang
           </CardTitle>
           <CardDescription>
-            Perbandingan nominal belum lunas dan sudah lunas
+            Perbandingan nominal yang masih belum lunas
           </CardDescription>
         </CardHeader>
 
         <CardContent>
-          {comparisonData.length === 0 ? (
-            <EmptyChart message="Grafik akan muncul setelah kamu memiliki catatan hutang atau piutang." />
+          {!hasComparisonData ? (
+            <EmptyChart message="Grafik akan muncul setelah kamu memiliki catatan dengan saldo yang belum lunas." />
           ) : (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
@@ -88,19 +93,17 @@ export function FinancialCharts() {
                     }
                   />
                   <Tooltip
-                    formatter={(value) =>
-                      formatRupiah(Number(value))
-                    }
+                    formatter={(value) => formatRupiah(Number(value))}
                   />
                   <Bar
                     dataKey="hutang"
-                    name="Hutang"
+                    name="Sisa Utang"
                     fill="#f43f5e"
                     radius={[4, 4, 0, 0]}
                   />
                   <Bar
                     dataKey="piutang"
-                    name="Piutang"
+                    name="Sisa Piutang"
                     fill="#2563eb"
                     radius={[4, 4, 0, 0]}
                   />
@@ -139,7 +142,7 @@ export function FinancialCharts() {
                     {statusData.map((entry, index) => (
                       <Cell
                         key={entry.name}
-                        fill={entry.color || COLORS[index % COLORS.length]}
+                        fill={COLORS[index % COLORS.length]}
                       />
                     ))}
                   </Pie>
