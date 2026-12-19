@@ -1,0 +1,155 @@
+
+"use client";
+
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+import { formatRupiah } from "@/lib/formatters";
+
+const comparisonData: {
+  name: string;
+  hutang: number;
+  piutang: number;
+}[] = [];
+
+const statusData: {
+  name: string;
+  value: number;
+  color: string;
+}[] = [];
+
+const COLORS = ["#2563eb", "#f43f5e", "#10b981", "#f59e0b"];
+
+function EmptyChart({ message }: { message: string }) {
+  return (
+    <div className="flex min-h-52 flex-col items-center justify-center gap-2 text-center">
+      <div className="flex size-10 items-center justify-center rounded-full bg-muted">
+        <span className="text-lg text-muted-foreground">∅</span>
+      </div>
+
+      <p className="text-sm font-medium text-muted-foreground">
+        Belum ada data
+      </p>
+
+      <p className="max-w-56 text-xs text-muted-foreground">
+        {message}
+      </p>
+    </div>
+  );
+}
+
+export function FinancialCharts() {
+  return (
+    <section className="grid gap-4 lg:grid-cols-[1.8fr_1fr]">
+      <Card className="shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-sm">
+            Perbandingan Hutang vs Tagihan
+          </CardTitle>
+          <CardDescription>
+            Perbandingan nominal belum lunas dan sudah lunas
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent>
+          {comparisonData.length === 0 ? (
+            <EmptyChart message="Grafik akan muncul setelah kamu memiliki catatan hutang atau piutang." />
+          ) : (
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={comparisonData}>
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                  />
+                  <XAxis dataKey="name" fontSize={12} />
+                  <YAxis
+                    fontSize={11}
+                    tickFormatter={(value) =>
+                      `${value / 1000000} jt`
+                    }
+                  />
+                  <Tooltip
+                    formatter={(value) =>
+                      formatRupiah(Number(value))
+                    }
+                  />
+                  <Bar
+                    dataKey="hutang"
+                    name="Hutang"
+                    fill="#f43f5e"
+                    radius={[4, 4, 0, 0]}
+                  />
+                  <Bar
+                    dataKey="piutang"
+                    name="Piutang"
+                    fill="#2563eb"
+                    radius={[4, 4, 0, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card className="shadow-sm">
+        <CardHeader>
+          <CardTitle className="text-sm">
+            Distribusi Status Catatan
+          </CardTitle>
+          <CardDescription>
+            Jumlah catatan berdasarkan status pembayaran
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent>
+          {statusData.length === 0 ? (
+            <EmptyChart message="Distribusi status akan tersedia setelah transaksi dicatat." />
+          ) : (
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={statusData}
+                    dataKey="value"
+                    nameKey="name"
+                    innerRadius={55}
+                    outerRadius={85}
+                    paddingAngle={3}
+                  >
+                    {statusData.map((entry, index) => (
+                      <Cell
+                        key={entry.name}
+                        fill={entry.color || COLORS[index % COLORS.length]}
+                      />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </section>
+  );
+}
