@@ -21,13 +21,13 @@ export function RepaymentProgress({
       title: "Progres Pelunasan Utang",
       paid: debt.paid,
       total: debt.total,
-      color: "bg-rose-500",
+      color: "bg-chart-1",
     },
     {
       title: "Progres Pelunasan Tagihan / Piutang",
       paid: receivable.paid,
       total: receivable.total,
-      color: "bg-blue-500",
+      color: "bg-chart-2",
     },
   ]
 

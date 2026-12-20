@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { HeaderAddRecord } from "@/components/layout/header-add-record"
+import { ThemeSelect } from "@/components/layout/theme-select"
 import { Button } from "@/components/ui/button"
 import type { Person } from "@/lib/repositories/people"
 
@@ -64,6 +65,7 @@ export function AppHeader({ people }: { people: Person[] }) {
 
         <div className="flex shrink-0 items-center gap-2">
           <HeaderAddRecord people={people} />
+          <ThemeSelect />
 
           <form action="/logout" method="POST">
             <Button type="submit" size="icon" variant="ghost" title="Keluar">

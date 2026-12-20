@@ -34,7 +34,7 @@ type FinancialChartsProps = {
   }[]
 }
 
-const COLORS = ["#10b981", "#f59e0b"]
+const COLORS = ["var(--chart-5)", "var(--chart-4)"]
 
 function EmptyChart({ message }: { message: string }) {
   return (
@@ -79,23 +79,40 @@ export function FinancialCharts({
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={comparisonData}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="name" fontSize={12} />
+                  <CartesianGrid
+                    stroke="var(--border)"
+                    strokeDasharray="3 3"
+                    vertical={false}
+                  />
+                  <XAxis
+                    dataKey="name"
+                    fontSize={12}
+                    stroke="var(--muted-foreground)"
+                  />
                   <YAxis
                     fontSize={11}
                     tickFormatter={(value) => `${value / 1000000} jt`}
+                    stroke="var(--muted-foreground)"
                   />
-                  <Tooltip formatter={(value) => formatRupiah(Number(value))} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "var(--popover)",
+                      borderColor: "var(--border)",
+                      borderRadius: "var(--radius)",
+                      color: "var(--popover-foreground)",
+                    }}
+                    formatter={(value) => formatRupiah(Number(value))}
+                  />
                   <Bar
                     dataKey="hutang"
                     name="Sisa Utang"
-                    fill="#f43f5e"
+                    fill="var(--chart-1)"
                     radius={[4, 4, 0, 0]}
                   />
                   <Bar
                     dataKey="piutang"
                     name="Sisa Piutang"
-                    fill="#2563eb"
+                    fill="var(--chart-2)"
                     radius={[4, 4, 0, 0]}
                   />
                 </BarChart>

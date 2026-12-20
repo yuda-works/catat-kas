@@ -54,18 +54,35 @@ export function MonthlyOverview({ monthlyData }: MonthlyOverviewProps) {
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={monthlyData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="month" fontSize={12} />
+                <CartesianGrid
+                  stroke="var(--border)"
+                  strokeDasharray="3 3"
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="month"
+                  fontSize={12}
+                  stroke="var(--muted-foreground)"
+                />
                 <YAxis
                   fontSize={11}
                   tickFormatter={(value) => `${value / 1000000} jt`}
+                  stroke="var(--muted-foreground)"
                 />
-                <Tooltip formatter={(value) => formatRupiah(Number(value))} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "var(--popover)",
+                    borderColor: "var(--border)",
+                    borderRadius: "var(--radius)",
+                    color: "var(--popover-foreground)",
+                  }}
+                  formatter={(value) => formatRupiah(Number(value))}
+                />
                 <Line
                   type="monotone"
                   dataKey="hutang"
                   name="Sisa Utang"
-                  stroke="#f43f5e"
+                  stroke="var(--chart-1)"
                   strokeWidth={2}
                   dot={{ r: 3 }}
                 />
@@ -73,7 +90,7 @@ export function MonthlyOverview({ monthlyData }: MonthlyOverviewProps) {
                   type="monotone"
                   dataKey="piutang"
                   name="Sisa Piutang"
-                  stroke="#2563eb"
+                  stroke="var(--chart-2)"
                   strokeWidth={2}
                   dot={{ r: 3 }}
                 />
