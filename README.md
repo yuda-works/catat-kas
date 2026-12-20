@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CatatKas
 
-## Getting Started
+CatatKas is a personal debt and receivables tracker with an Indonesian-language interface. It helps you keep a record of who owes money, what you owe, repayments, outstanding balances, and due dates.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Sign in with Supabase Auth.
+- Manage people involved in transactions, including search and optional phone numbers.
+- Create debt and receivable records with transaction dates, due dates, and notes.
+- Search and filter records by transaction type and payment status.
+- Record partial or final repayments and review payment history.
+- View remaining balances, repayment progress, upcoming or overdue items, and recent activity on the dashboard.
+- Filter dashboard records by all time, the last seven days, the current month, or the current year.
+
+The interface is in Indonesian. Record status is derived from the total of its payments: a record is marked **Lunas** when payments meet its original amount, and **Belum Lunas** while a balance remains.
+
+## Tech stack
+
+- Next.js 16 (App Router) and React 19
+- TypeScript
+- Supabase Auth and PostgreSQL
+- Tailwind CSS and shadcn/ui
+- Recharts
+- Zod
+- pnpm
+
+## Requirements
+
+- Node.js compatible with Next.js 16
+- pnpm 12 (the repository pins `pnpm@12.30.1`)
+- A Supabase project
+
+## Local development
+
+1. Install dependencies:
+
+   ```bash
+   pnpm install
+   ```
+
+2. Create `.env.local` in the project root and add your Supabase project URL and publishable key:
+
+   ```dotenv
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+   ```
+
+   Find these values in your Supabase project’s API settings. Keep credentials out of source control; `.env.local` is ignored by Git.
+
+3. Apply the SQL migrations in `supabase/migrations/` to the Supabase project, in timestamp order. They create the application schema and row-level security policies, add payment safeguards, and enforce per-user uniqueness for non-null phone numbers. You can use the Supabase CLI or the SQL Editor. The app expects these migrations to be applied before using the database-backed features.
+
+4. Create a user in Supabase Authentication, then start the development server:
+
+   ```bash
+   pnpm dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) and sign in with the Supabase user you created.
+
+## Available commands
+
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start the Next.js development server. |
+| `pnpm build` | Build the production app. |
+| `pnpm start` | Serve a production build. |
+| `pnpm lint` | Run ESLint. |
+| `pnpm typecheck` | Run TypeScript checks without emitting files. |
+| `pnpm format` | Format files with Prettier. |
+| `pnpm format:check` | Check formatting with Prettier. |
+
+## Project structure
+
+```text
+app/                 Pages, route handlers, and server actions
+  login/             Sign-in page and action
+  people/            People management
+  records/           Records, payment actions, and record details
+components/          Dashboard, layout, people, records, and UI components
+lib/
+  repositories/      Supabase data access
+  supabase/          Browser, server, and request proxy clients
+  validations/       Zod schemas
+supabase/
+  migrations/        Database schema, security, and constraints
+proxy.ts             Authentication-aware request proxy
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Data and security
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The database uses three main tables:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `people` stores a user’s contacts.
+- `records` stores debt or receivable transactions linked to a person.
+- `payments` stores repayments linked to a record.
 
-## Learn More
+Row-level security policies scope data to the authenticated user. Ownership-aware foreign keys protect relationships between people, records, and payments. A partial unique index allows a user to reuse a missing phone number while preventing duplicate non-null phone numbers for that user.
 
-To learn more about Next.js, take a look at the following resources:
+Payments are created through the `public.create_payment` PostgreSQL function, which checks authentication, locks the relevant record, and rejects amounts greater than the remaining balance. The application calls this RPC rather than inserting payments directly. The database permits payment deletion under its policies, but the application does not currently provide a payment-deletion interface.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Current scope
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The implemented app supports authentication, people management, debt and receivable records, payment tracking, record search and filters, and a data-backed dashboard. Editing and deleting records, payment management beyond adding repayments, exports, and reporting are not currently part of the implemented UI.
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app can be deployed to Vercel or another platform that supports Next.js. Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the deployment environment, apply the Supabase migrations to the target database, and deploy the project. Never commit private keys or production credentials.
