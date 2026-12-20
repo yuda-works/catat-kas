@@ -68,6 +68,8 @@ const eslintConfig = defineConfig([
   // Preserve Next.js generated and build output ignores.
   globalIgnores([
     ".next/**",
+    ".cloudflare/**",
+    ".vinext/**",
     "out/**",
     "build/**",
     "dist/**",

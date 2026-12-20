@@ -104,4 +104,25 @@ The implemented app supports authentication, people management, debt and receiva
 
 ## Deployment
 
-The app can be deployed to Vercel or another platform that supports Next.js. Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the deployment environment, apply the Supabase migrations to the target database, and deploy the project. Never commit private keys or production credentials.
+Cloudflare production uses vinext on Workers. vinext is currently in beta. GitHub Actions runs CI on pushes and pull requests, then deploys stable published GitHub Releases to Cloudflare. See [ADR 0003](docs/decisions/0003-use-github-actions-for-ci-and-release-deployments.md) for the workflow decision.
+
+The production Worker is deployed in the YudaWorks Cloudflare account. Its custom domain is managed in the Cloudflare dashboard, separately from the Worker source configuration.
+
+```bash
+pnpm dev:vinext
+pnpm build:vinext
+pnpm preview:cloudflare
+pnpm deploy:cloudflare
+```
+
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the build environment; vinext embeds `NEXT_PUBLIC_*` values at build time. The values are public client configuration, but should still be configured per environment. Do not commit production credentials. Keep the existing Supabase project and apply its migrations as described above. Because the app uses `revalidatePath`, the Worker uses a self-contained Workers Response Store for persistent cache support.
+
+Authenticate with `pnpm dlx cf auth login` before deploying. The Worker name is configured in `cloudflare.config.ts`.
+
+For GitHub Actions, add these repository settings under **Settings → Secrets and variables → Actions**:
+
+- Secret `CLOUDFLARE_API_TOKEN`: a Cloudflare API token scoped to the YudaWorks account and `yudaworks.com` zone. The Edit Cloudflare Workers template includes the Worker script and route permissions used for deployment.
+- Secret `CLOUDFLARE_ACCOUNT_ID`: the YudaWorks Cloudflare account ID used by the deployment CLI.
+- Variables `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: the public Supabase project settings required at build time.
+
+To deploy, create a GitHub Release and publish it. Published prereleases are skipped; publishing a stable release triggers production deployment. Keep `pnpm preview:cloudflare` for manual preview deployments. See [ADR 0002](docs/decisions/0002-deploy-nextjs-with-vinext-on-cloudflare-workers.md) for the platform decision and trade-offs.

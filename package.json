@@ -6,12 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "dev:vinext": "vite dev",
+    "build:vinext": "vite build",
+    "start:vinext": "vinext start",
+    "preview:cloudflare": "vinext-cloudflare previews deploy",
+    "deploy:cloudflare": "vinext-cloudflare deploy",
     "lint": "eslint",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -31,6 +37,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@vinext/cloudflare": "latest",
+    "@vitejs/plugin-react": "latest",
+    "@vitejs/plugin-rsc": "latest",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -45,7 +54,14 @@
     "supabase": "^3.7.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
-    "typescript-eslint": "^8.76.0"
+    "vite": "^8",
+    "vinext": "latest",
+    "react-server-dom-webpack": "latest",
+    "typescript-eslint": "^8.76.0",
+    "@cloudflare/vite-plugin": "^2",
+    "cf": "latest",
+    "@tailwindcss/postcss": "latest"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.30.1",
+  "type": "module"
 }
