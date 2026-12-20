@@ -75,7 +75,7 @@ export function LoginForm({
               src="/logo.png"
               alt="CatatKas"
               fill
-              className="object-cover dark:brightness-[0.2] dark:grayscale"
+              className="object-cover"
             />
           </div>
         </CardContent>
