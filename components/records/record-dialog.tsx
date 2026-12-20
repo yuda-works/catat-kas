@@ -1,22 +1,20 @@
+"use client"
 
-"use client";
-
-import type { Person } from "@/lib/repositories/people";
-import { RecordForm } from "@/components/records/record-form";
-
+import { RecordForm } from "@/components/records/record-form"
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"
+import type { Person } from "@/lib/repositories/people"
 
 type RecordDialogProps = {
-  people: Person[];
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-};
+  people: Person[]
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}
 
 export function RecordDialog({
   people,
@@ -34,12 +32,9 @@ export function RecordDialog({
         </DialogHeader>
 
         {open && (
-          <RecordForm
-            people={people}
-            onSuccess={() => onOpenChange(false)}
-          />
+          <RecordForm people={people} onSuccess={() => onOpenChange(false)} />
         )}
       </DialogContent>
     </Dialog>
-  );
+  )
 }

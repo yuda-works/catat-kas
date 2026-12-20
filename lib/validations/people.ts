@@ -1,5 +1,4 @@
-
-import { z } from "zod";
+import { z } from "zod"
 
 export const personSchema = z.object({
   name: z
@@ -21,7 +20,7 @@ export const personSchema = z.object({
     .max(1000, "Catatan maksimal 1.000 karakter.")
     .optional()
     .transform((value) => value || null),
-});
+})
 
-export type PersonInput = z.input<typeof personSchema>;
-export type PersonData = z.output<typeof personSchema>;
+export type PersonInput = z.input<typeof personSchema>
+export type PersonData = z.output<typeof personSchema>

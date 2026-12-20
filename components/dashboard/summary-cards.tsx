@@ -1,25 +1,18 @@
+import { ArrowDown, ArrowUp, CircleCheck, Clock3, Scale } from "lucide-react"
 
-import {
-  ArrowDown,
-  ArrowUp,
-  Scale,
-  Clock3,
-  CircleCheck,
-} from "lucide-react";
-
-import { Card, CardContent } from "@/components/ui/card";
-import { formatRupiah } from "@/lib/formatters";
+import { Card, CardContent } from "@/components/ui/card"
+import { formatRupiah } from "@/lib/formatters"
 
 type SummaryCardsProps = {
-  remainingDebt: number;
-  totalDebt: number;
-  remainingReceivable: number;
-  totalReceivable: number;
-  netPosition: number;
-  dueCount: number;
-  totalPaid: number;
-  paymentCount: number;
-};
+  remainingDebt: number
+  totalDebt: number
+  remainingReceivable: number
+  totalReceivable: number
+  netPosition: number
+  dueCount: number
+  totalPaid: number
+  paymentCount: number
+}
 
 export function SummaryCards({
   remainingDebt,
@@ -73,12 +66,12 @@ export function SummaryCards({
       color: "border-l-emerald-500",
       iconColor: "bg-emerald-50 text-emerald-600",
     },
-  ];
+  ]
 
   return (
     <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
       {summaries.map((item) => {
-        const Icon = item.icon;
+        const Icon = item.icon
 
         return (
           <Card
@@ -87,7 +80,7 @@ export function SummaryCards({
           >
             <CardContent className="flex items-start justify-between gap-2 p-4">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-muted-foreground">
+                <p className="text-muted-foreground text-xs font-medium">
                   {item.title}
                 </p>
 
@@ -97,7 +90,7 @@ export function SummaryCards({
                     : formatRupiah(item.value)}
                 </p>
 
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="text-muted-foreground mt-1 text-[11px]">
                   {item.description}
                 </p>
               </div>
@@ -109,8 +102,8 @@ export function SummaryCards({
               </div>
             </CardContent>
           </Card>
-        );
+        )
       })}
     </section>
-  );
+  )
 }

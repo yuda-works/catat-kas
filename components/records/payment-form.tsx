@@ -1,27 +1,25 @@
+"use client"
 
-"use client";
-
-import { useActionState, useEffect } from "react";
-import { toast } from "sonner";
+import { useActionState, useEffect } from "react"
+import { toast } from "sonner"
 
 import {
   createPaymentAction,
   type PaymentActionState,
-} from "@/app/records/payment-actions";
-import { formatRupiah } from "@/lib/formatters";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+} from "@/app/records/payment-actions"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { formatRupiah } from "@/lib/formatters"
 
 type PaymentFormProps = {
-  recordId: string;
-  remainingBalance: number;
-  onSuccess: () => void;
-};
+  recordId: string
+  remainingBalance: number
+  onSuccess: () => void
+}
 
-const initialState: PaymentActionState = {};
+const initialState: PaymentActionState = {}
 
 export function PaymentForm({
   recordId,
@@ -30,22 +28,22 @@ export function PaymentForm({
 }: PaymentFormProps) {
   const [state, formAction, isPending] = useActionState(
     createPaymentAction,
-    initialState,
-  );
+    initialState
+  )
 
   useEffect(() => {
     if (state.success) {
-      toast.success(state.message);
-      onSuccess();
+      toast.success(state.message)
+      onSuccess()
     }
-  }, [state, onSuccess]);
+  }, [state, onSuccess])
 
   return (
     <form action={formAction} className="space-y-4">
       <input type="hidden" name="record_id" value={recordId} />
 
-      <div className="rounded-md border bg-muted/50 p-3">
-        <p className="text-sm text-muted-foreground">Sisa tagihan</p>
+      <div className="bg-muted/50 rounded-md border p-3">
+        <p className="text-muted-foreground text-sm">Sisa tagihan</p>
         <p className="text-lg font-semibold tabular-nums">
           {formatRupiah(remainingBalance)}
         </p>
@@ -64,9 +62,7 @@ export function PaymentForm({
           required
         />
         {state.errors?.amount && (
-          <p className="text-sm text-destructive">
-            {state.errors.amount[0]}
-          </p>
+          <p className="text-destructive text-sm">{state.errors.amount[0]}</p>
         )}
       </div>
 
@@ -80,7 +76,7 @@ export function PaymentForm({
           required
         />
         {state.errors?.payment_date && (
-          <p className="text-sm text-destructive">
+          <p className="text-destructive text-sm">
             {state.errors.payment_date[0]}
           </p>
         )}
@@ -95,14 +91,12 @@ export function PaymentForm({
           rows={3}
         />
         {state.errors?.notes && (
-          <p className="text-sm text-destructive">
-            {state.errors.notes[0]}
-          </p>
+          <p className="text-destructive text-sm">{state.errors.notes[0]}</p>
         )}
       </div>
 
       {state.message && !state.success && (
-        <p className="text-sm text-destructive">{state.message}</p>
+        <p className="text-destructive text-sm">{state.message}</p>
       )}
 
       <div className="flex justify-end gap-2">
@@ -120,5 +114,5 @@ export function PaymentForm({
         </Button>
       </div>
     </form>
-  );
+  )
 }

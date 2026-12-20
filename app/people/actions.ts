@@ -1,27 +1,26 @@
+"use server"
 
-"use server";
+import { revalidatePath } from "next/cache"
+import { redirect } from "next/navigation"
+import { z } from "zod"
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-import { z } from "zod";
-
+import { isAuthenticated } from "@/lib/auth"
 import {
   createPerson,
-  updatePerson,
   deletePerson,
-} from "@/lib/repositories/people";
-import { personSchema } from "@/lib/validations/people";
-import { isAuthenticated } from "@/lib/auth";
+  updatePerson,
+} from "@/lib/repositories/people"
+import { personSchema } from "@/lib/validations/people"
 
 export type PersonActionState = {
-  success?: boolean;
-  message?: string;
-  errors?: Record<string, string[]>;
-};
+  success?: boolean
+  message?: string
+  errors?: Record<string, string[]>
+}
 
 async function requireAuth() {
   if (!(await isAuthenticated())) {
-    redirect("/login");
+    redirect("/login")
   }
 }
 
@@ -30,16 +29,16 @@ function getPersonFormData(formData: FormData) {
     name: String(formData.get("name") ?? ""),
     phone: String(formData.get("phone") ?? ""),
     notes: String(formData.get("notes") ?? ""),
-  };
+  }
 }
 
 export async function createPersonAction(
   _prevState: PersonActionState,
-  formData: FormData,
+  formData: FormData
 ): Promise<PersonActionState> {
-  await requireAuth();
+  await requireAuth()
 
-  const parsed = personSchema.safeParse(getPersonFormData(formData));
+  const parsed = personSchema.safeParse(getPersonFormData(formData))
 
   if (!parsed.success) {
     return {
@@ -49,45 +48,43 @@ export async function createPersonAction(
         string,
         string[]
       >,
-    };
+    }
   }
 
   try {
-    await createPerson(parsed.data);
-    revalidatePath("/people");
+    await createPerson(parsed.data)
+    revalidatePath("/people")
 
     return {
       success: true,
       message: "Pihak berhasil ditambahkan.",
-    };
+    }
   } catch (error) {
     return {
-        success: false,
-        message:
-        error instanceof Error
-            ? error.message
-            : "Gagal menambahkan pihak.",
-    };
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Gagal menambahkan pihak.",
     }
+  }
 }
 
 export async function updatePersonAction(
   _prevState: PersonActionState,
-  formData: FormData,
+  formData: FormData
 ): Promise<PersonActionState> {
-  await requireAuth();
+  await requireAuth()
 
-  const id = String(formData.get("id") ?? "");
-  const idResult = z.string().uuid().safeParse(id);
+  const id = String(formData.get("id") ?? "")
+  const idResult = z.string().uuid().safeParse(id)
 
   if (!idResult.success) {
     return {
       success: false,
       message: "ID pihak tidak valid.",
-    };
+    }
   }
 
-  const parsed = personSchema.safeParse(getPersonFormData(formData));
+  const parsed = personSchema.safeParse(getPersonFormData(formData))
 
   if (!parsed.success) {
     return {
@@ -97,55 +94,55 @@ export async function updatePersonAction(
         string,
         string[]
       >,
-    };
+    }
   }
 
   try {
-    await updatePerson(id, parsed.data);
-    revalidatePath("/people");
+    await updatePerson(id, parsed.data)
+    revalidatePath("/people")
 
     return {
       success: true,
       message: "Data pihak berhasil diperbarui.",
-    };
+    }
   } catch (error) {
     return {
-        success: false,
-        message:
+      success: false,
+      message:
         error instanceof Error
-            ? error.message
-            : "Gagal memperbarui data pihak.",
-    };
+          ? error.message
+          : "Gagal memperbarui data pihak.",
     }
+  }
 }
 
 export async function deletePersonAction(
-  formData: FormData,
+  formData: FormData
 ): Promise<PersonActionState> {
-  await requireAuth();
+  await requireAuth()
 
-  const idResult = z.string().uuid().safeParse(formData.get("id"));
+  const idResult = z.string().uuid().safeParse(formData.get("id"))
 
   if (!idResult.success) {
     return {
       success: false,
       message: "ID pihak tidak valid.",
-    };
+    }
   }
 
   try {
-    await deletePerson(idResult.data);
-    revalidatePath("/people");
+    await deletePerson(idResult.data)
+    revalidatePath("/people")
 
     return {
       success: true,
       message: "Pihak berhasil dihapus.",
-    };
+    }
   } catch {
     return {
       success: false,
       message:
         "Gagal menghapus pihak. Pastikan pihak tersebut tidak memiliki catatan transaksi.",
-    };
+    }
   }
 }

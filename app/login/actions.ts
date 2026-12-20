@@ -1,37 +1,37 @@
+"use server"
 
-"use server";
+import { redirect } from "next/navigation"
 
-import { createClient } from "@/lib/supabase/server";
-import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server"
 
 type LoginState = {
-  error?: string;
-};
+  error?: string
+}
 
 export async function login(
   _prevState: LoginState,
-  formData: FormData,
+  formData: FormData
 ): Promise<LoginState> {
   const email = String(formData.get("email") ?? "")
     .trim()
-    .toLowerCase();
+    .toLowerCase()
 
-  const password = String(formData.get("password") ?? "");
+  const password = String(formData.get("password") ?? "")
 
   if (!email || !password) {
-    return { error: "Email dan password wajib diisi." };
+    return { error: "Email dan password wajib diisi." }
   }
 
-  const supabase = await createClient();
+  const supabase = await createClient()
 
   const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
-  });
+  })
 
   if (error) {
-    return { error: "Email atau password salah." };
+    return { error: "Email atau password salah." }
   }
 
-  redirect("/");
+  redirect("/")
 }

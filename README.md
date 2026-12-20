@@ -59,15 +59,15 @@ The interface is in Indonesian. Record status is derived from the total of its p
 
 ## Available commands
 
-| Command | Description |
-| --- | --- |
-| `pnpm dev` | Start the Next.js development server. |
-| `pnpm build` | Build the production app. |
-| `pnpm start` | Serve a production build. |
-| `pnpm lint` | Run ESLint. |
-| `pnpm typecheck` | Run TypeScript checks without emitting files. |
-| `pnpm format` | Format files with Prettier. |
-| `pnpm format:check` | Check formatting with Prettier. |
+| Command             | Description                                   |
+| ------------------- | --------------------------------------------- |
+| `pnpm dev`          | Start the Next.js development server.         |
+| `pnpm build`        | Build the production app.                     |
+| `pnpm start`        | Serve a production build.                     |
+| `pnpm lint`         | Run ESLint.                                   |
+| `pnpm typecheck`    | Run TypeScript checks without emitting files. |
+| `pnpm format`       | Format files with Prettier.                   |
+| `pnpm format:check` | Check formatting with Prettier.               |
 
 ## Project structure
 

@@ -1,43 +1,38 @@
+"use client"
 
-"use client";
-
-import { useActionState, useEffect } from "react";
-import { toast } from "sonner";
+import { useActionState, useEffect } from "react"
+import { toast } from "sonner"
 
 import {
   createPersonAction,
-  updatePersonAction,
   type PersonActionState,
-} from "@/app/people/actions";
-import type { Person } from "@/lib/repositories/people";
+  updatePersonAction,
+} from "@/app/people/actions"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import type { Person } from "@/lib/repositories/people"
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-
-const initialState: PersonActionState = {};
+const initialState: PersonActionState = {}
 
 export function PeopleForm({
   person,
   onSuccess,
 }: {
-  person: Person | null;
-  onSuccess: () => void;
+  person: Person | null
+  onSuccess: () => void
 }) {
-  const action = person ? updatePersonAction : createPersonAction;
+  const action = person ? updatePersonAction : createPersonAction
 
-  const [state, formAction, isPending] = useActionState(
-    action,
-    initialState,
-  );
+  const [state, formAction, isPending] = useActionState(action, initialState)
 
   useEffect(() => {
     if (state.success) {
-      toast.success(state.message);
-      onSuccess();
+      toast.success(state.message)
+      onSuccess()
     }
-  }, [state, onSuccess]);
+  }, [state, onSuccess])
 
   return (
     <form action={formAction} className="space-y-4">
@@ -53,9 +48,7 @@ export function PeopleForm({
           required
         />
         {state.errors?.name && (
-          <p className="text-sm text-destructive">
-            {state.errors.name[0]}
-          </p>
+          <p className="text-destructive text-sm">{state.errors.name[0]}</p>
         )}
       </div>
 
@@ -69,9 +62,7 @@ export function PeopleForm({
           defaultValue={person?.phone ?? ""}
         />
         {state.errors?.phone && (
-          <p className="text-sm text-destructive">
-            {state.errors.phone[0]}
-          </p>
+          <p className="text-destructive text-sm">{state.errors.phone[0]}</p>
         )}
       </div>
 
@@ -85,14 +76,12 @@ export function PeopleForm({
           rows={3}
         />
         {state.errors?.notes && (
-          <p className="text-sm text-destructive">
-            {state.errors.notes[0]}
-          </p>
+          <p className="text-destructive text-sm">{state.errors.notes[0]}</p>
         )}
       </div>
 
       {state.message && !state.success && (
-        <p className="text-sm text-destructive">{state.message}</p>
+        <p className="text-destructive text-sm">{state.message}</p>
       )}
 
       <div className="flex justify-end gap-2">
@@ -114,5 +103,5 @@ export function PeopleForm({
         </Button>
       </div>
     </form>
-  );
+  )
 }

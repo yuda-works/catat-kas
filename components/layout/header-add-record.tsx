@@ -1,19 +1,18 @@
+"use client"
 
-"use client";
+import { Plus } from "lucide-react"
+import { useState } from "react"
 
-import { useState } from "react";
-import { Plus } from "lucide-react";
-
-import type { Person } from "@/lib/repositories/people";
-import { RecordDialog } from "@/components/records/record-dialog";
-import { Button } from "@/components/ui/button";
+import { RecordDialog } from "@/components/records/record-dialog"
+import { Button } from "@/components/ui/button"
+import type { Person } from "@/lib/repositories/people"
 
 type HeaderAddRecordProps = {
-  people: Person[];
-};
+  people: Person[]
+}
 
 export function HeaderAddRecord({ people }: HeaderAddRecordProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false)
 
   return (
     <>
@@ -22,11 +21,7 @@ export function HeaderAddRecord({ people }: HeaderAddRecordProps) {
         <span className="hidden sm:inline">Tambah Catatan</span>
       </Button>
 
-      <RecordDialog
-        people={people}
-        open={open}
-        onOpenChange={setOpen}
-      />
+      <RecordDialog people={people} open={open} onOpenChange={setOpen} />
     </>
-  );
+  )
 }

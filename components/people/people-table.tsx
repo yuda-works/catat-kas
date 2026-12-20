@@ -1,17 +1,14 @@
+"use client"
 
-"use client";
+import { Search } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { useMemo, useState, useTransition } from "react"
+import { toast } from "sonner"
 
-import { useMemo, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
-import { toast } from "sonner";
-
-import { deletePersonAction } from "@/app/people/actions";
-import { PeopleDialog } from "@/components/people/people-dialog";
-import type { Person } from "@/lib/repositories/people";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { deletePersonAction } from "@/app/people/actions"
+import { PeopleDialog } from "@/components/people/people-dialog"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import {
   Table,
   TableBody,
@@ -19,67 +16,68 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/components/ui/table"
+import type { Person } from "@/lib/repositories/people"
 
 type PeopleTableProps = {
-  people: Person[];
-};
+  people: Person[]
+}
 
 export function PeopleTable({ people }: PeopleTableProps) {
-  const router = useRouter();
+  const router = useRouter()
 
-  const [selectedPerson, setSelectedPerson] = useState<Person | null>(null);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [search, setSearch] = useState("");
-  const [isPending, startTransition] = useTransition();
+  const [selectedPerson, setSelectedPerson] = useState<Person | null>(null)
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [search, setSearch] = useState("")
+  const [isPending, startTransition] = useTransition()
 
   const filteredPeople = useMemo(() => {
-    const keyword = search.trim().toLowerCase();
+    const keyword = search.trim().toLowerCase()
 
-    if (!keyword) return people;
+    if (!keyword) return people
 
     return people.filter((person) =>
-      person.name.toLowerCase().includes(keyword),
-    );
-  }, [people, search]);
+      person.name.toLowerCase().includes(keyword)
+    )
+  }, [people, search])
 
   function handleDelete(id: string) {
     const confirmed = window.confirm(
-      "Apakah Anda yakin ingin menghapus pihak ini?",
-    );
+      "Apakah Anda yakin ingin menghapus pihak ini?"
+    )
 
-    if (!confirmed) return;
+    if (!confirmed) return
 
-    const formData = new FormData();
-    formData.set("id", id);
+    const formData = new FormData()
+    formData.set("id", id)
 
     startTransition(async () => {
-      const result = await deletePersonAction(formData);
+      const result = await deletePersonAction(formData)
 
       if (result.success) {
-        toast.success(result.message);
-        router.refresh();
+        toast.success(result.message)
+        router.refresh()
       } else {
-        toast.error(result.message ?? "Gagal menghapus pihak.");
+        toast.error(result.message ?? "Gagal menghapus pihak.")
       }
-    });
+    })
   }
 
   function handleAdd() {
-    setSelectedPerson(null);
-    setDialogOpen(true);
+    setSelectedPerson(null)
+    setDialogOpen(true)
   }
 
   function handleEdit(person: Person) {
-    setSelectedPerson(person);
-    setDialogOpen(true);
+    setSelectedPerson(person)
+    setDialogOpen(true)
   }
 
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-sm">
-          <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
           <Input
             placeholder="Cari nama pihak..."
             value={search}
@@ -92,7 +90,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
       </div>
 
       <div className="flex items-center justify-between">
-        <p className="text-sm text-muted-foreground">
+        <p className="text-muted-foreground text-sm">
           {search.trim()
             ? `${filteredPeople.length} dari ${people.length} pihak`
             : `${people.length} pihak terdaftar`}
@@ -115,7 +113,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
               <TableRow>
                 <TableCell
                   colSpan={4}
-                  className="h-24 text-center text-muted-foreground"
+                  className="text-muted-foreground h-24 text-center"
                 >
                   {search.trim()
                     ? "Pihak yang dicari tidak ditemukan."
@@ -125,9 +123,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
             ) : (
               filteredPeople.map((person) => (
                 <TableRow key={person.id}>
-                  <TableCell className="font-medium">
-                    {person.name}
-                  </TableCell>
+                  <TableCell className="font-medium">{person.name}</TableCell>
                   <TableCell>{person.phone || "-"}</TableCell>
                   <TableCell className="max-w-xs truncate">
                     {person.notes || "-"}
@@ -165,5 +161,5 @@ export function PeopleTable({ people }: PeopleTableProps) {
         onOpenChange={setDialogOpen}
       />
     </div>
-  );
+  )
 }

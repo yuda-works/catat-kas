@@ -1,24 +1,14 @@
+"use client"
 
-"use client";
+import { ArrowLeft } from "lucide-react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { useState } from "react"
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-
-import type { RecordDetail } from "@/lib/repositories/records";
-import type { Payment } from "@/lib/repositories/payments";
-import { formatRupiah } from "@/lib/formatters";
-
-import { PaymentDialog } from "@/components/records/payment-dialog";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { PaymentDialog } from "@/components/records/payment-dialog"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Table,
   TableBody,
@@ -26,41 +16,35 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/components/ui/table"
+import { formatRupiah } from "@/lib/formatters"
+import type { Payment } from "@/lib/repositories/payments"
+import type { RecordDetail } from "@/lib/repositories/records"
 
 type Props = {
-  record: RecordDetail;
-  payments: Payment[];
-  totalPaid: number;
-};
+  record: RecordDetail
+  payments: Payment[]
+  totalPaid: number
+}
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("id-ID", {
     day: "numeric",
     month: "long",
     year: "numeric",
-  }).format(new Date(`${value}T00:00:00`));
+  }).format(new Date(`${value}T00:00:00`))
 }
 
-export function RecordDetailContent({
-  record,
-  payments,
-  totalPaid,
-}: Props) {
-  const router = useRouter();
-  const [paymentDialogOpen, setPaymentDialogOpen] = useState(false);
-  const totalAmount = Number(record.total_amount);
-  const remaining = Math.max(0, totalAmount - totalPaid);
-  const progress = totalAmount > 0
-    ? Math.min(100, (totalPaid / totalAmount) * 100)
-    : 0;
+export function RecordDetailContent({ record, payments, totalPaid }: Props) {
+  const router = useRouter()
+  const [paymentDialogOpen, setPaymentDialogOpen] = useState(false)
+  const totalAmount = Number(record.total_amount)
+  const remaining = Math.max(0, totalAmount - totalPaid)
+  const progress =
+    totalAmount > 0 ? Math.min(100, (totalPaid / totalAmount) * 100) : 0
 
   const status =
-    remaining === 0
-      ? "Lunas"
-      : totalPaid > 0
-        ? "Sebagian"
-        : "Belum Dibayar";
+    remaining === 0 ? "Lunas" : totalPaid > 0 ? "Sebagian" : "Belum Dibayar"
 
   return (
     <main className="space-y-6 p-6">
@@ -77,7 +61,7 @@ export function RecordDetailContent({
             <h1 className="text-2xl font-semibold tracking-tight">
               {record.title}
             </h1>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-sm">
               {record.person?.name ?? "Pihak tidak ditemukan"}
             </p>
           </div>
@@ -99,7 +83,7 @@ export function RecordDetailContent({
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+            <CardTitle className="text-muted-foreground text-sm font-medium">
               Total {record.type === "debt" ? "Utang" : "Piutang"}
             </CardTitle>
           </CardHeader>
@@ -112,7 +96,7 @@ export function RecordDetailContent({
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+            <CardTitle className="text-muted-foreground text-sm font-medium">
               Total Dibayar
             </CardTitle>
           </CardHeader>
@@ -125,7 +109,7 @@ export function RecordDetailContent({
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+            <CardTitle className="text-muted-foreground text-sm font-medium">
               Sisa Tagihan
             </CardTitle>
           </CardHeader>
@@ -138,17 +122,15 @@ export function RecordDetailContent({
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+            <CardTitle className="text-muted-foreground text-sm font-medium">
               Progres Pembayaran
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
-            <p className="text-xl font-semibold">
-              {progress.toFixed(1)}%
-            </p>
-            <div className="h-2 overflow-hidden rounded-full bg-muted">
+            <p className="text-xl font-semibold">{progress.toFixed(1)}%</p>
+            <div className="bg-muted h-2 overflow-hidden rounded-full">
               <div
-                className="h-full rounded-full bg-primary transition-all"
+                className="bg-primary h-full rounded-full transition-all"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -162,25 +144,23 @@ export function RecordDetailContent({
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <div>
-            <p className="text-sm text-muted-foreground">Jenis</p>
+            <p className="text-muted-foreground text-sm">Jenis</p>
             <p className="font-medium">
               {record.type === "debt" ? "Utang" : "Piutang"}
             </p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Tanggal Transaksi</p>
-            <p className="font-medium">
-              {formatDate(record.transaction_date)}
-            </p>
+            <p className="text-muted-foreground text-sm">Tanggal Transaksi</p>
+            <p className="font-medium">{formatDate(record.transaction_date)}</p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Jatuh Tempo</p>
+            <p className="text-muted-foreground text-sm">Jatuh Tempo</p>
             <p className="font-medium">
               {record.due_date ? formatDate(record.due_date) : "-"}
             </p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Catatan Tambahan</p>
+            <p className="text-muted-foreground text-sm">Catatan Tambahan</p>
             <p className="font-medium">{record.notes || "-"}</p>
           </div>
         </CardContent>
@@ -205,7 +185,7 @@ export function RecordDetailContent({
                   <TableRow>
                     <TableCell
                       colSpan={3}
-                      className="h-24 text-center text-muted-foreground"
+                      className="text-muted-foreground h-24 text-center"
                     >
                       Belum ada pembayaran.
                     </TableCell>
@@ -213,9 +193,7 @@ export function RecordDetailContent({
                 ) : (
                   payments.map((payment) => (
                     <TableRow key={payment.id}>
-                      <TableCell>
-                        {formatDate(payment.payment_date)}
-                      </TableCell>
+                      <TableCell>{formatDate(payment.payment_date)}</TableCell>
                       <TableCell>{payment.notes || "-"}</TableCell>
                       <TableCell className="text-right font-medium tabular-nums">
                         {formatRupiah(Number(payment.amount))}
@@ -234,13 +212,13 @@ export function RecordDetailContent({
         remainingBalance={remaining}
         open={paymentDialogOpen}
         onOpenChange={(open) => {
-          setPaymentDialogOpen(open);
+          setPaymentDialogOpen(open)
 
           if (!open) {
-            router.refresh();
+            router.refresh()
           }
         }}
       />
     </main>
-  );
+  )
 }

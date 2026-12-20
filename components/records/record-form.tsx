@@ -1,46 +1,44 @@
+"use client"
 
-"use client";
-
-import { useActionState, useEffect } from "react";
-import { toast } from "sonner";
+import { useActionState, useEffect } from "react"
+import { toast } from "sonner"
 
 import {
   createRecordAction,
   type RecordActionState,
-} from "@/app/records/actions";
-import type { Person } from "@/lib/repositories/people";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+} from "@/app/records/actions"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@/components/ui/select"
+import { Textarea } from "@/components/ui/textarea"
+import type { Person } from "@/lib/repositories/people"
 
 type RecordFormProps = {
-  people: Person[];
-  onSuccess: () => void;
-};
+  people: Person[]
+  onSuccess: () => void
+}
 
-const initialState: RecordActionState = {};
+const initialState: RecordActionState = {}
 
 export function RecordForm({ people, onSuccess }: RecordFormProps) {
   const [state, formAction, isPending] = useActionState(
     createRecordAction,
-    initialState,
-  );
+    initialState
+  )
 
   useEffect(() => {
     if (state.success) {
-      toast.success(state.message);
-      onSuccess();
+      toast.success(state.message)
+      onSuccess()
     }
-  }, [state, onSuccess]);
+  }, [state, onSuccess])
 
   return (
     <form action={formAction} className="space-y-4">
@@ -59,7 +57,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
           </SelectContent>
         </Select>
         {state.errors?.person_id && (
-          <p className="text-sm text-destructive">
+          <p className="text-destructive text-sm">
             {state.errors.person_id[0]}
           </p>
         )}
@@ -77,9 +75,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
           </SelectContent>
         </Select>
         {state.errors?.type && (
-          <p className="text-sm text-destructive">
-            {state.errors.type[0]}
-          </p>
+          <p className="text-destructive text-sm">{state.errors.type[0]}</p>
         )}
       </div>
 
@@ -92,9 +88,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
           required
         />
         {state.errors?.title && (
-          <p className="text-sm text-destructive">
-            {state.errors.title[0]}
-          </p>
+          <p className="text-destructive text-sm">{state.errors.title[0]}</p>
         )}
       </div>
 
@@ -110,7 +104,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
           required
         />
         {state.errors?.total_amount && (
-          <p className="text-sm text-destructive">
+          <p className="text-destructive text-sm">
             {state.errors.total_amount[0]}
           </p>
         )}
@@ -127,7 +121,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
             required
           />
           {state.errors?.transaction_date && (
-            <p className="text-sm text-destructive">
+            <p className="text-destructive text-sm">
               {state.errors.transaction_date[0]}
             </p>
           )}
@@ -137,7 +131,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
           <Label htmlFor="due_date">Jatuh tempo (opsional)</Label>
           <Input id="due_date" name="due_date" type="date" />
           {state.errors?.due_date && (
-            <p className="text-sm text-destructive">
+            <p className="text-destructive text-sm">
               {state.errors.due_date[0]}
             </p>
           )}
@@ -153,14 +147,12 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
           rows={3}
         />
         {state.errors?.notes && (
-          <p className="text-sm text-destructive">
-            {state.errors.notes[0]}
-          </p>
+          <p className="text-destructive text-sm">{state.errors.notes[0]}</p>
         )}
       </div>
 
       {state.message && !state.success && (
-        <p className="text-sm text-destructive">{state.message}</p>
+        <p className="text-destructive text-sm">{state.message}</p>
       )}
 
       <div className="flex justify-end gap-2">
@@ -177,5 +169,5 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
         </Button>
       </div>
     </form>
-  );
+  )
 }

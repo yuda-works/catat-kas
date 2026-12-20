@@ -1,5 +1,4 @@
-
-"use client";
+"use client"
 
 import {
   Bar,
@@ -12,7 +11,7 @@ import {
   Tooltip,
   XAxis,
   YAxis,
-} from "recharts";
+} from "recharts"
 
 import {
   Card,
@@ -20,38 +19,37 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-
-import { formatRupiah } from "@/lib/formatters";
+} from "@/components/ui/card"
+import { formatRupiah } from "@/lib/formatters"
 
 type FinancialChartsProps = {
   comparisonData: {
-    name: string;
-    hutang: number;
-    piutang: number;
-  }[];
+    name: string
+    hutang: number
+    piutang: number
+  }[]
   statusData: {
-    name: string;
-    value: number;
-  }[];
-};
+    name: string
+    value: number
+  }[]
+}
 
-const COLORS = ["#10b981", "#f59e0b"];
+const COLORS = ["#10b981", "#f59e0b"]
 
 function EmptyChart({ message }: { message: string }) {
   return (
     <div className="flex min-h-52 flex-col items-center justify-center gap-2 text-center">
-      <div className="flex size-10 items-center justify-center rounded-full bg-muted">
-        <span className="text-lg text-muted-foreground">∅</span>
+      <div className="bg-muted flex size-10 items-center justify-center rounded-full">
+        <span className="text-muted-foreground text-lg">∅</span>
       </div>
 
-      <p className="text-sm font-medium text-muted-foreground">
+      <p className="text-muted-foreground text-sm font-medium">
         Belum ada data
       </p>
 
-      <p className="max-w-56 text-xs text-muted-foreground">{message}</p>
+      <p className="text-muted-foreground max-w-56 text-xs">{message}</p>
     </div>
-  );
+  )
 }
 
 export function FinancialCharts({
@@ -59,8 +57,8 @@ export function FinancialCharts({
   statusData,
 }: FinancialChartsProps) {
   const hasComparisonData = comparisonData.some(
-    (item) => item.hutang > 0 || item.piutang > 0,
-  );
+    (item) => item.hutang > 0 || item.piutang > 0
+  )
 
   return (
     <section className="grid gap-4 lg:grid-cols-[1.8fr_1fr]">
@@ -81,20 +79,13 @@ export function FinancialCharts({
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={comparisonData}>
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    vertical={false}
-                  />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
                   <XAxis dataKey="name" fontSize={12} />
                   <YAxis
                     fontSize={11}
-                    tickFormatter={(value) =>
-                      `${value / 1000000} jt`
-                    }
+                    tickFormatter={(value) => `${value / 1000000} jt`}
                   />
-                  <Tooltip
-                    formatter={(value) => formatRupiah(Number(value))}
-                  />
+                  <Tooltip formatter={(value) => formatRupiah(Number(value))} />
                   <Bar
                     dataKey="hutang"
                     name="Sisa Utang"
@@ -116,9 +107,7 @@ export function FinancialCharts({
 
       <Card className="shadow-sm">
         <CardHeader>
-          <CardTitle className="text-sm">
-            Distribusi Status Catatan
-          </CardTitle>
+          <CardTitle className="text-sm">Distribusi Status Catatan</CardTitle>
           <CardDescription>
             Jumlah catatan berdasarkan status pembayaran
           </CardDescription>
@@ -154,5 +143,5 @@ export function FinancialCharts({
         </CardContent>
       </Card>
     </section>
-  );
+  )
 }

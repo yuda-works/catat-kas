@@ -1,17 +1,16 @@
-
-import { Card, CardContent } from "@/components/ui/card";
-import { formatRupiah } from "@/lib/formatters";
+import { Card, CardContent } from "@/components/ui/card"
+import { formatRupiah } from "@/lib/formatters"
 
 type RepaymentProgressProps = {
   debt: {
-    paid: number;
-    total: number;
-  };
+    paid: number
+    total: number
+  }
   receivable: {
-    paid: number;
-    total: number;
-  };
-};
+    paid: number
+    total: number
+  }
+}
 
 export function RepaymentProgress({
   debt,
@@ -30,15 +29,13 @@ export function RepaymentProgress({
       total: receivable.total,
       color: "bg-blue-500",
     },
-  ];
+  ]
 
   return (
     <section className="grid gap-4 md:grid-cols-2">
       {progressItems.map((item) => {
         const percentage =
-          item.total > 0
-            ? Math.min(100, (item.paid / item.total) * 100)
-            : 0;
+          item.total > 0 ? Math.min(100, (item.paid / item.total) * 100) : 0
 
         return (
           <Card key={item.title} className="shadow-sm">
@@ -46,19 +43,19 @@ export function RepaymentProgress({
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <h3 className="text-sm font-semibold">{item.title}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {formatRupiah(item.paid)} dari{" "}
-                    {formatRupiah(item.total)} lunas
+                  <p className="text-muted-foreground mt-1 text-xs">
+                    {formatRupiah(item.paid)} dari {formatRupiah(item.total)}{" "}
+                    lunas
                   </p>
                 </div>
 
-                <span className="rounded-md bg-muted px-2 py-1 text-xs font-semibold">
+                <span className="bg-muted rounded-md px-2 py-1 text-xs font-semibold">
                   {percentage.toFixed(1)}%
                 </span>
               </div>
 
               <div
-                className="h-2 overflow-hidden rounded-full bg-muted"
+                className="bg-muted h-2 overflow-hidden rounded-full"
                 role="progressbar"
                 aria-valuenow={percentage}
                 aria-valuemin={0}
@@ -71,8 +68,8 @@ export function RepaymentProgress({
               </div>
             </CardContent>
           </Card>
-        );
+        )
       })}
     </section>
-  );
+  )
 }

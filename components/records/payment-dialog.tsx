@@ -1,22 +1,20 @@
+"use client"
 
-"use client";
-
-import { PaymentForm } from "@/components/records/payment-form";
-
+import { PaymentForm } from "@/components/records/payment-form"
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog"
 
 type PaymentDialogProps = {
-  recordId: string;
-  remainingBalance: number;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-};
+  recordId: string
+  remainingBalance: number
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}
 
 export function PaymentDialog({
   recordId,
@@ -44,5 +42,5 @@ export function PaymentDialog({
         )}
       </DialogContent>
     </Dialog>
-  );
+  )
 }

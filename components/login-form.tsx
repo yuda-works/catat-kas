@@ -1,33 +1,24 @@
+"use client"
 
-"use client";
+import Image from "next/image"
+import { useActionState } from "react"
 
-import Image from "next/image";
-import { useActionState } from "react";
-
-import { login } from "@/app/login/actions";
-import { cn } from "@/lib/utils";
-
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { login } from "@/app/login/actions"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
 
 const initialState = {
   error: "",
-};
+}
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-  const [state, formAction, pending] = useActionState(
-    login,
-    initialState
-  );
+  const [state, formAction, pending] = useActionState(login, initialState)
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -36,10 +27,8 @@ export function LoginForm({
           <form action={formAction} className="p-6 md:p-8">
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
-                <h1 className="text-2xl font-bold">
-                  Selamat Datang
-                </h1>
-                <p className="text-balance text-muted-foreground">
+                <h1 className="text-2xl font-bold">Selamat Datang</h1>
+                <p className="text-muted-foreground text-balance">
                   Masuk ke akun CatatKas Anda
                 </p>
               </div>
@@ -57,9 +46,7 @@ export function LoginForm({
               </Field>
 
               <Field>
-                <FieldLabel htmlFor="password">
-                  Password
-                </FieldLabel>
+                <FieldLabel htmlFor="password">Password</FieldLabel>
                 <Input
                   id="password"
                   name="password"
@@ -70,10 +57,7 @@ export function LoginForm({
               </Field>
 
               {state.error && (
-                <p
-                  role="alert"
-                  className="text-sm text-destructive"
-                >
+                <p role="alert" className="text-destructive text-sm">
                   {state.error}
                 </p>
               )}
@@ -86,7 +70,7 @@ export function LoginForm({
             </FieldGroup>
           </form>
 
-          <div className="relative hidden min-h-[400px] bg-muted md:block">
+          <div className="bg-muted relative hidden min-h-[400px] md:block">
             <Image
               src="/logo.png"
               alt="CatatKas"
@@ -97,5 +81,5 @@ export function LoginForm({
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

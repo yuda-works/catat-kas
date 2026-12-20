@@ -1,12 +1,11 @@
+import "server-only"
 
-import "server-only";
-
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server"
 
 export async function isAuthenticated() {
-  const supabase = await createClient();
+  const supabase = await createClient()
 
-  const { data, error } = await supabase.auth.getClaims();
+  const { data, error } = await supabase.auth.getClaims()
 
-  return !error && !!data?.claims;
+  return !error && !!data?.claims
 }

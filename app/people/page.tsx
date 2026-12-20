@@ -1,24 +1,22 @@
+import { ArrowLeft } from "lucide-react"
+import Link from "next/link"
+import { redirect } from "next/navigation"
+import { connection } from "next/server"
+import { Suspense } from "react"
 
-import { Suspense } from "react";
-import { connection } from "next/server";
-import { redirect } from "next/navigation";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-
-import { PeopleTable } from "@/components/people/people-table";
-import { getPeople } from "@/lib/repositories/people";
-import { isAuthenticated } from "@/lib/auth";
-
-import { Button } from "@/components/ui/button";
+import { PeopleTable } from "@/components/people/people-table"
+import { Button } from "@/components/ui/button"
+import { isAuthenticated } from "@/lib/auth"
+import { getPeople } from "@/lib/repositories/people"
 
 async function PeopleContent() {
-  await connection();
+  await connection()
 
   if (!(await isAuthenticated())) {
-    redirect("/login");
+    redirect("/login")
   }
 
-  const people = await getPeople();
+  const people = await getPeople()
 
   return (
     <main className="space-y-6 p-6">
@@ -34,7 +32,7 @@ async function PeopleContent() {
           <h1 className="text-2xl font-semibold tracking-tight">
             Daftar Pihak
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             Kelola data orang atau pihak yang terlibat dalam catatan keuangan.
           </p>
         </div>
@@ -42,7 +40,7 @@ async function PeopleContent() {
 
       <PeopleTable people={people} />
     </main>
-  );
+  )
 }
 
 export default function PeoplePage() {
@@ -50,13 +48,13 @@ export default function PeoplePage() {
     <Suspense
       fallback={
         <main className="space-y-6 p-6">
-          <div className="h-8 w-40 animate-pulse rounded-md bg-muted" />
-          <div className="h-10 w-full animate-pulse rounded-md bg-muted" />
-          <div className="h-48 animate-pulse rounded-md bg-muted" />
+          <div className="bg-muted h-8 w-40 animate-pulse rounded-md" />
+          <div className="bg-muted h-10 w-full animate-pulse rounded-md" />
+          <div className="bg-muted h-48 animate-pulse rounded-md" />
         </main>
       }
     >
       <PeopleContent />
     </Suspense>
-  );
+  )
 }

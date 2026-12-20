@@ -1,48 +1,41 @@
+import { CalendarClock, History } from "lucide-react"
+import Link from "next/link"
 
-import Link from "next/link";
-import { CalendarClock, History } from "lucide-react";
-
-import type { RecordWithPerson } from "@/lib/repositories/records";
-import { formatRupiah } from "@/lib/formatters";
-
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { formatRupiah } from "@/lib/formatters"
+import type { RecordWithPerson } from "@/lib/repositories/records"
 
 type DashboardActivityProps = {
-  upcomingRecords: RecordWithPerson[];
-  recentRecords: RecordWithPerson[];
-};
+  upcomingRecords: RecordWithPerson[]
+  recentRecords: RecordWithPerson[]
+}
 
 function formatDate(value: string | null) {
-  if (!value) return "-";
+  if (!value) return "-"
 
   return new Intl.DateTimeFormat("id-ID", {
     day: "numeric",
     month: "short",
     year: "numeric",
-  }).format(new Date(`${value.slice(0, 10)}T00:00:00`));
+  }).format(new Date(`${value.slice(0, 10)}T00:00:00`))
 }
 
 function getRemaining(record: RecordWithPerson) {
   const totalPaid = record.payments.reduce(
     (sum, payment) => sum + Number(payment.amount),
-    0,
-  );
+    0
+  )
 
-  return Math.max(0, Number(record.total_amount) - totalPaid);
+  return Math.max(0, Number(record.total_amount) - totalPaid)
 }
 
 function ActivityEmpty({ message }: { message: string }) {
   return (
     <div className="flex min-h-24 flex-col items-center justify-center gap-2 text-center">
-      <p className="text-xs text-muted-foreground">{message}</p>
+      <p className="text-muted-foreground text-xs">{message}</p>
     </div>
-  );
+  )
 }
 
 export function DashboardActivity({
@@ -54,7 +47,7 @@ export function DashboardActivity({
       <Card className="shadow-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-sm">
-            <CalendarClock className="size-4 text-muted-foreground" />
+            <CalendarClock className="text-muted-foreground size-4" />
             Prioritas Jatuh Tempo Terdekat
           </CardTitle>
         </CardHeader>
@@ -66,27 +59,25 @@ export function DashboardActivity({
             <div className="space-y-3">
               {upcomingRecords.map((record) => {
                 const isOverdue =
-                  record.due_date! < new Date().toLocaleDateString("en-CA");
+                  record.due_date! < new Date().toLocaleDateString("en-CA")
 
                 return (
                   <Link
                     key={record.id}
                     href={`/records/${record.id}`}
-                    className="block rounded-md border p-3 transition-colors hover:bg-accent"
+                    className="hover:bg-accent block rounded-md border p-3 transition-colors"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium">
                           {record.title}
                         </p>
-                        <p className="mt-1 text-xs text-muted-foreground">
+                        <p className="text-muted-foreground mt-1 text-xs">
                           {record.person?.name ?? "Pihak tidak ditemukan"}
                         </p>
                       </div>
 
-                      <Badge
-                        variant={isOverdue ? "destructive" : "outline"}
-                      >
+                      <Badge variant={isOverdue ? "destructive" : "outline"}>
                         {isOverdue ? "Terlambat" : "Belum Lunas"}
                       </Badge>
                     </div>
@@ -100,7 +91,7 @@ export function DashboardActivity({
                       </span>
                     </div>
                   </Link>
-                );
+                )
               })}
             </div>
           )}
@@ -110,7 +101,7 @@ export function DashboardActivity({
       <Card className="shadow-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-sm">
-            <History className="size-4 text-muted-foreground" />
+            <History className="text-muted-foreground size-4" />
             Catatan Terbaru
           </CardTitle>
         </CardHeader>
@@ -121,21 +112,21 @@ export function DashboardActivity({
           ) : (
             <div className="space-y-3">
               {recentRecords.map((record) => {
-                const remaining = getRemaining(record);
-                const isPaid = remaining === 0;
+                const remaining = getRemaining(record)
+                const isPaid = remaining === 0
 
                 return (
                   <Link
                     key={record.id}
                     href={`/records/${record.id}`}
-                    className="block rounded-md border p-3 transition-colors hover:bg-accent"
+                    className="hover:bg-accent block rounded-md border p-3 transition-colors"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium">
                           {record.title}
                         </p>
-                        <p className="mt-1 text-xs text-muted-foreground">
+                        <p className="text-muted-foreground mt-1 text-xs">
                           {record.person?.name ?? "Pihak tidak ditemukan"}
                         </p>
                       </div>
@@ -155,12 +146,12 @@ export function DashboardActivity({
                       </span>
                     </div>
                   </Link>
-                );
+                )
               })}
             </div>
           )}
         </CardContent>
       </Card>
     </section>
-  );
+  )
 }

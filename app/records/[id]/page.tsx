@@ -1,39 +1,38 @@
+import { notFound, redirect } from "next/navigation"
+import { connection } from "next/server"
+import { Suspense } from "react"
 
-import { Suspense } from "react";
-import { connection } from "next/server";
-import { notFound, redirect } from "next/navigation";
-
-import { isAuthenticated } from "@/lib/auth";
-import { getRecordDetail } from "@/lib/repositories/records";
+import { RecordDetailContent } from "@/components/records/record-detail-content"
+import { isAuthenticated } from "@/lib/auth"
 import {
   getPaymentsByRecord,
   getPaymentSummary,
-} from "@/lib/repositories/payments";
-import { RecordDetailContent } from "@/components/records/record-detail-content";
+} from "@/lib/repositories/payments"
+import { getRecordDetail } from "@/lib/repositories/records"
 
 type PageProps = {
-  params: Promise<{ id: string }>;
-};
+  params: Promise<{ id: string }>
+}
 
 async function RecordDetailPageContent({ params }: PageProps) {
-  await connection();
+  await connection()
 
-  const { id } = await params;
+  const { id } = await params
 
   if (!(await isAuthenticated())) {
-    redirect("/login");
+    redirect("/login")
   }
 
-  const record = await getRecordDetail(id);
+  const record = await getRecordDetail(id)
 
   if (!record) {
-    notFound();
+    notFound()
   }
 
   const [payments, totalPaid] = await Promise.all([
     getPaymentsByRecord(id),
     getPaymentSummary(id),
-  ]);
+  ])
 
   return (
     <RecordDetailContent
@@ -41,7 +40,7 @@ async function RecordDetailPageContent({ params }: PageProps) {
       payments={payments}
       totalPaid={totalPaid}
     />
-  );
+  )
 }
 
 export default function RecordDetailPage({ params }: PageProps) {
@@ -49,13 +48,13 @@ export default function RecordDetailPage({ params }: PageProps) {
     <Suspense
       fallback={
         <main className="container mx-auto space-y-4 p-6">
-          <div className="h-8 w-48 animate-pulse rounded bg-muted" />
-          <div className="h-32 animate-pulse rounded-lg bg-muted" />
-          <div className="h-48 animate-pulse rounded-lg bg-muted" />
+          <div className="bg-muted h-8 w-48 animate-pulse rounded" />
+          <div className="bg-muted h-32 animate-pulse rounded-lg" />
+          <div className="bg-muted h-48 animate-pulse rounded-lg" />
         </main>
       }
     >
       <RecordDetailPageContent params={params} />
     </Suspense>
-  );
+  )
 }

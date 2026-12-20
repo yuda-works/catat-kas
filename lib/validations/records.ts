@@ -1,22 +1,21 @@
-
-import { z } from "zod";
+import { z } from "zod"
 
 const dateSchema = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal tidak valid.")
   .refine((value) => {
-    const [year, month, day] = value.split("-").map(Number);
+    const [year, month, day] = value.split("-").map(Number)
 
-    const date = new Date(year, month - 1, day);
+    const date = new Date(year, month - 1, day)
 
     return (
       date.getFullYear() === year &&
       date.getMonth() === month - 1 &&
       date.getDate() === day
-    );
-  }, "Tanggal tidak valid.");
+    )
+  }, "Tanggal tidak valid.")
 
-export const recordTypeSchema = z.enum(["debt", "receivable"]);
+export const recordTypeSchema = z.enum(["debt", "receivable"])
 
 export const createRecordSchema = z.object({
   person_id: z.string().uuid("Pihak tidak valid."),
@@ -40,7 +39,7 @@ export const createRecordSchema = z.object({
     .max(1000, "Catatan maksimal 1.000 karakter.")
     .nullable()
     .optional(),
-});
+})
 
 export const updateRecordSchema = z.object({
   person_id: z.string().uuid("Pihak tidak valid.").optional(),
@@ -59,8 +58,8 @@ export const updateRecordSchema = z.object({
     .max(1000, "Catatan maksimal 1.000 karakter.")
     .nullable()
     .optional(),
-});
+})
 
-export type CreateRecordInput = z.infer<typeof createRecordSchema>;
-export type UpdateRecordInput = z.infer<typeof updateRecordSchema>;
-export type RecordType = z.infer<typeof recordTypeSchema>;
+export type CreateRecordInput = z.infer<typeof createRecordSchema>
+export type UpdateRecordInput = z.infer<typeof updateRecordSchema>
+export type RecordType = z.infer<typeof recordTypeSchema>
