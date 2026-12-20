@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowLeft, Search } from "lucide-react"
+import { Search } from "lucide-react"
 import Link from "next/link"
 import { useMemo, useState } from "react"
 
@@ -91,14 +91,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
 
   return (
     <main className="space-y-6 p-6">
-      <div className="space-y-4">
-        <Button asChild variant="ghost" size="sm">
-          <Link href="/">
-            <ArrowLeft className="size-4" />
-            Kembali ke Dashboard
-          </Link>
-        </Button>
-
+      <div>
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
             Daftar Catatan

@@ -1,11 +1,9 @@
-import { ArrowLeft } from "lucide-react"
-import Link from "next/link"
 import { redirect } from "next/navigation"
 import { connection } from "next/server"
 import { Suspense } from "react"
 
+import { AppHeader } from "@/components/layout/app-header"
 import { PeopleTable } from "@/components/people/people-table"
-import { Button } from "@/components/ui/button"
 import { isAuthenticated } from "@/lib/auth"
 import { getPeople } from "@/lib/repositories/people"
 
@@ -19,27 +17,23 @@ async function PeopleContent() {
   const people = await getPeople()
 
   return (
-    <main className="space-y-6 p-6">
-      <div className="space-y-4">
-        <Button asChild variant="ghost" size="sm">
-          <Link href="/">
-            <ArrowLeft className="size-4" />
-            Kembali ke Dashboard
-          </Link>
-        </Button>
-
+    <>
+      <AppHeader people={people} />
+      <main className="space-y-6 p-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Daftar Pihak
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            Kelola data orang atau pihak yang terlibat dalam catatan keuangan.
-          </p>
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight">
+              Daftar Pihak
+            </h1>
+            <p className="text-muted-foreground text-sm">
+              Kelola data orang atau pihak yang terlibat dalam catatan keuangan.
+            </p>
+          </div>
         </div>
-      </div>
 
-      <PeopleTable people={people} />
-    </main>
+        <PeopleTable people={people} />
+      </main>
+    </>
   )
 }
 

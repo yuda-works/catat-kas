@@ -2,6 +2,7 @@ import { redirect } from "next/navigation"
 import { connection } from "next/server"
 import { Suspense } from "react"
 
+import { AppHeader } from "@/components/layout/app-header"
 import { RecordsTable } from "@/components/records/records-table"
 import { isAuthenticated } from "@/lib/auth"
 import { getPeople } from "@/lib/repositories/people"
@@ -16,7 +17,12 @@ async function RecordsContent() {
 
   const [records, people] = await Promise.all([getRecords(), getPeople()])
 
-  return <RecordsTable records={records} people={people} />
+  return (
+    <>
+      <AppHeader people={people} />
+      <RecordsTable records={records} people={people} />
+    </>
+  )
 }
 
 export default function RecordsPage() {
