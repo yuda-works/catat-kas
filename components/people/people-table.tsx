@@ -10,6 +10,13 @@ import { PeopleDialog } from "@/components/people/people-dialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import {
   Table,
   TableBody,
   TableCell,
@@ -29,6 +36,8 @@ export function PeopleTable({ people }: PeopleTableProps) {
   const [selectedPerson, setSelectedPerson] = useState<Person | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [search, setSearch] = useState("")
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
   const [isPending, startTransition] = useTransition()
 
   const filteredPeople = useMemo(() => {
@@ -40,6 +49,13 @@ export function PeopleTable({ people }: PeopleTableProps) {
       person.name.toLowerCase().includes(keyword)
     )
   }, [people, search])
+
+  const pageCount = Math.max(1, Math.ceil(filteredPeople.length / pageSize))
+  const currentPage = Math.min(page, pageCount)
+  const paginatedPeople = filteredPeople.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  )
 
   function handleDelete(id: string) {
     const confirmed = window.confirm(
@@ -81,7 +97,10 @@ export function PeopleTable({ people }: PeopleTableProps) {
           <Input
             placeholder="Cari nama pihak..."
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => {
+              setSearch(event.target.value)
+              setPage(1)
+            }}
             className="pl-9"
           />
         </div>
@@ -121,7 +140,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
                 </TableCell>
               </TableRow>
             ) : (
-              filteredPeople.map((person) => (
+              paginatedPeople.map((person) => (
                 <TableRow key={person.id}>
                   <TableCell className="font-medium">{person.name}</TableCell>
                   <TableCell>{person.phone || "-"}</TableCell>
@@ -153,6 +172,57 @@ export function PeopleTable({ people }: PeopleTableProps) {
             )}
           </TableBody>
         </Table>
+      </div>
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2 text-sm">
+          <span className="text-muted-foreground">Baris per halaman</span>
+          <Select
+            value={String(pageSize)}
+            onValueChange={(value) => {
+              setPageSize(Number(value))
+              setPage(1)
+            }}
+          >
+            <SelectTrigger className="w-20">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {[10, 20, 50, 100].map((size) => (
+                <SelectItem key={size} value={String(size)}>
+                  {size}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <span className="text-muted-foreground">
+            {filteredPeople.length === 0
+              ? "0"
+              : `${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, filteredPeople.length)}`}{" "}
+            dari {filteredPeople.length}
+          </span>
+        </div>
+        <div className="flex items-center justify-end gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={currentPage <= 1}
+            onClick={() => setPage(currentPage - 1)}
+          >
+            Sebelumnya
+          </Button>
+          <span className="text-muted-foreground text-sm">
+            Halaman {currentPage} dari {pageCount}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={currentPage >= pageCount}
+            onClick={() => setPage(currentPage + 1)}
+          >
+            Berikutnya
+          </Button>
+        </div>
       </div>
 
       <PeopleDialog

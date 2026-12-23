@@ -9,6 +9,13 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import {
   Table,
   TableBody,
   TableCell,
@@ -43,6 +50,8 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
   const [search, setSearch] = useState("")
   const [filter, setFilter] = useState<RecordFilter>("all")
   const [statusFilter, setStatusFilter] = useState<RecordStatusFilter>("all")
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
 
   const filteredRecords = useMemo(() => {
     const keyword = search.trim().toLowerCase()
@@ -70,6 +79,18 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
       return matchesFilter && matchesSearch && matchesStatus
     })
   }, [records, search, filter, statusFilter])
+
+  const pageCount = Math.max(1, Math.ceil(filteredRecords.length / pageSize))
+  const currentPage = Math.min(page, pageCount)
+  const paginatedRecords = filteredRecords.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  )
+
+  function resetPage(action: () => void) {
+    action()
+    setPage(1)
+  }
 
   const filters: {
     value: RecordFilter
@@ -109,7 +130,9 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             <Input
               placeholder="Cari judul atau nama pihak..."
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) =>
+                resetPage(() => setSearch(event.target.value))
+              }
               className="pl-9"
             />
           </div>
@@ -125,7 +148,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
               <Button
                 key={item.value}
                 variant={filter === item.value ? "default" : "outline"}
-                onClick={() => setFilter(item.value)}
+                onClick={() => resetPage(() => setFilter(item.value))}
               >
                 {item.label}
               </Button>
@@ -139,7 +162,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
               <Button
                 key={item.value}
                 variant={statusFilter === item.value ? "default" : "outline"}
-                onClick={() => setStatusFilter(item.value)}
+                onClick={() => resetPage(() => setStatusFilter(item.value))}
               >
                 {item.label}
               </Button>
@@ -179,7 +202,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                 </TableCell>
               </TableRow>
             ) : (
-              filteredRecords.map((record) => {
+              paginatedRecords.map((record) => {
                 const totalPaid = record.payments.reduce(
                   (total, payment) => total + Number(payment.amount),
                   0
@@ -230,6 +253,56 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             )}
           </TableBody>
         </Table>
+      </div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2 text-sm">
+          <span className="text-muted-foreground">Baris per halaman</span>
+          <Select
+            value={String(pageSize)}
+            onValueChange={(value) => {
+              setPageSize(Number(value))
+              setPage(1)
+            }}
+          >
+            <SelectTrigger className="w-20">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {[10, 20, 50, 100].map((size) => (
+                <SelectItem key={size} value={String(size)}>
+                  {size}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <span className="text-muted-foreground">
+            {filteredRecords.length === 0
+              ? "0"
+              : `${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, filteredRecords.length)}`}{" "}
+            dari {filteredRecords.length}
+          </span>
+        </div>
+        <div className="flex items-center justify-end gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={currentPage <= 1}
+            onClick={() => setPage(currentPage - 1)}
+          >
+            Sebelumnya
+          </Button>
+          <span className="text-muted-foreground text-sm">
+            Halaman {currentPage} dari {pageCount}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={currentPage >= pageCount}
+            onClick={() => setPage(currentPage + 1)}
+          >
+            Berikutnya
+          </Button>
+        </div>
       </div>
       <RecordDialog
         people={people}
