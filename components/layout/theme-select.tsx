@@ -1,42 +1,25 @@
 "use client"
 
-import { Monitor, Moon, Sun } from "lucide-react"
+import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+import { Button } from "@/components/ui/button"
 
 export function ThemeSelect() {
-  const { setTheme, theme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
+  const isDark = resolvedTheme === "dark"
+  const nextTheme = isDark ? "light" : "dark"
 
   return (
-    <Select value={theme ?? "system"} onValueChange={setTheme}>
-      <SelectTrigger
-        className="w-9 px-0 sm:w-[132px] sm:px-3"
-        aria-label="Tema tampilan"
-      >
-        <Monitor className="sm:hidden" />
-        <SelectValue className="sr-only sm:not-sr-only" />
-      </SelectTrigger>
-      <SelectContent align="end">
-        <SelectItem value="system">
-          <Monitor />
-          Sistem
-        </SelectItem>
-        <SelectItem value="light">
-          <Sun />
-          Terang
-        </SelectItem>
-        <SelectItem value="dark">
-          <Moon />
-          Gelap
-        </SelectItem>
-      </SelectContent>
-    </Select>
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      aria-label={isDark ? "Ganti ke tema terang" : "Ganti ke tema gelap"}
+      title={isDark ? "Ganti ke tema terang" : "Ganti ke tema gelap"}
+      onClick={() => setTheme(nextTheme)}
+    >
+      {isDark ? <Sun /> : <Moon />}
+    </Button>
   )
 }
