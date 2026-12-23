@@ -1,4 +1,4 @@
-name: Release deployment
+name: CD
 
 on:
   release:
