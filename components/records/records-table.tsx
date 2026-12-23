@@ -183,6 +183,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
               <TableHead>Judul</TableHead>
               <TableHead>Jenis</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead>Progres Pembayaran</TableHead>
               <TableHead>Tanggal</TableHead>
               <TableHead>Jatuh Tempo</TableHead>
               <TableHead className="text-right">Nominal</TableHead>
@@ -193,7 +194,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             {filteredRecords.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={7}
+                  colSpan={8}
                   className="text-muted-foreground h-24 text-center"
                 >
                   {records.length === 0
@@ -209,6 +210,11 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                 )
 
                 const isPaid = totalPaid >= Number(record.total_amount)
+                const totalAmount = Number(record.total_amount)
+                const percentage =
+                  totalAmount > 0
+                    ? Math.min(100, (totalPaid / totalAmount) * 100)
+                    : 0
                 return (
                   <TableRow key={record.id}>
                     <TableCell className="font-medium">
@@ -238,6 +244,28 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                       <Badge className={isPaid ? "bg-green-500" : "bg-red-500"}>
                         {isPaid ? "Lunas" : "Belum Lunas"}
                       </Badge>
+                    </TableCell>
+
+                    <TableCell>
+                      <div className="w-40 space-y-1.5">
+                        <div
+                          className="bg-muted h-2 overflow-hidden rounded-full"
+                          role="progressbar"
+                          aria-label={`Progres pembayaran ${record.title}`}
+                          aria-valuenow={percentage}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                        >
+                          <div
+                            className={`h-full rounded-full ${isPaid ? "bg-green-500" : "bg-primary"}`}
+                            style={{ width: `${percentage}%` }}
+                          />
+                        </div>
+                        <p className="text-muted-foreground text-xs tabular-nums">
+                          {formatRupiah(totalPaid)} /{" "}
+                          {formatRupiah(totalAmount)}
+                        </p>
+                      </div>
                     </TableCell>
 
                     <TableCell>{formatDate(record.transaction_date)}</TableCell>
