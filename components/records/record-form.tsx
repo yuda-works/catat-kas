@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState, useEffect } from "react"
+import { useActionState, useEffect, useState } from "react"
 import { toast } from "sonner"
 
 import {
@@ -8,15 +8,15 @@ import {
   type RecordActionState,
 } from "@/app/records/actions"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import type { Person } from "@/lib/repositories/people"
 
@@ -28,6 +28,8 @@ type RecordFormProps = {
 const initialState: RecordActionState = {}
 
 export function RecordForm({ people, onSuccess }: RecordFormProps) {
+  const [personId, setPersonId] = useState("")
+  const [recordType, setRecordType] = useState("debt")
   const [state, formAction, isPending] = useActionState(
     createRecordAction,
     initialState
@@ -44,18 +46,36 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
     <form action={formAction} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="person_id">Pihak</Label>
-        <Select name="person_id" required>
-          <SelectTrigger id="person_id">
-            <SelectValue placeholder="Pilih pihak" />
-          </SelectTrigger>
-          <SelectContent>
-            {people.map((person) => (
-              <SelectItem key={person.id} value={person.id}>
-                {person.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <input type="hidden" name="person_id" value={personId} />
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              id="person_id"
+              type="button"
+              variant="outline"
+              className="h-9 w-full justify-between font-normal"
+              aria-required="true"
+            >
+              {people.find((person) => person.id === personId)?.name ??
+                "Pilih pihak"}
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="start"
+            className="w-(--radix-dropdown-menu-trigger-width)"
+          >
+            <DropdownMenuRadioGroup
+              value={personId}
+              onValueChange={setPersonId}
+            >
+              {people.map((person) => (
+                <DropdownMenuRadioItem key={person.id} value={person.id}>
+                  {person.name}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
         {state.errors?.person_id && (
           <p className="text-destructive text-sm">
             {state.errors.person_id[0]}
@@ -65,15 +85,33 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
 
       <div className="space-y-2">
         <Label htmlFor="type">Jenis catatan</Label>
-        <Select name="type" defaultValue="debt">
-          <SelectTrigger id="type">
-            <SelectValue placeholder="Pilih jenis catatan" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="debt">Utang</SelectItem>
-            <SelectItem value="receivable">Piutang</SelectItem>
-          </SelectContent>
-        </Select>
+        <input type="hidden" name="type" value={recordType} />
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              id="type"
+              type="button"
+              variant="outline"
+              className="h-9 w-full justify-between font-normal"
+            >
+              {recordType === "debt" ? "Utang" : "Piutang"}
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="start"
+            className="w-(--radix-dropdown-menu-trigger-width)"
+          >
+            <DropdownMenuRadioGroup
+              value={recordType}
+              onValueChange={setRecordType}
+            >
+              <DropdownMenuRadioItem value="debt">Utang</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="receivable">
+                Piutang
+              </DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
         {state.errors?.type && (
           <p className="text-destructive text-sm">{state.errors.type[0]}</p>
         )}
