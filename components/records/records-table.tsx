@@ -124,7 +124,6 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             {filters.map((item) => (
               <Button
                 key={item.value}
-                size="sm"
                 variant={filter === item.value ? "default" : "outline"}
                 onClick={() => setFilter(item.value)}
               >
@@ -139,7 +138,6 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             {statusFilters.map((item) => (
               <Button
                 key={item.value}
-                size="sm"
                 variant={statusFilter === item.value ? "default" : "outline"}
                 onClick={() => setStatusFilter(item.value)}
               >
@@ -204,13 +202,17 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                     </TableCell>
 
                     <TableCell>
-                      <Badge variant="outline">
+                      <Badge
+                        className={
+                          record.type === "debt" ? "bg-red-500" : "bg-green-500"
+                        }
+                      >
                         {record.type === "debt" ? "Utang" : "Piutang"}
                       </Badge>
                     </TableCell>
 
                     <TableCell>
-                      <Badge variant={isPaid ? "default" : "outline"}>
+                      <Badge className={isPaid ? "bg-green-500" : "bg-red-500"}>
                         {isPaid ? "Lunas" : "Belum Lunas"}
                       </Badge>
                     </TableCell>
