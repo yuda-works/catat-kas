@@ -1,11 +1,14 @@
 "use client"
 
 import { Moon, Sun } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
 
 export function ThemeSelect() {
+  const t = useTranslations("ui")
+
   const { resolvedTheme, setTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
   const nextTheme = isDark ? "light" : "dark"
@@ -15,8 +18,8 @@ export function ThemeSelect() {
       type="button"
       variant="ghost"
       size="icon"
-      aria-label={isDark ? "Ganti ke tema terang" : "Ganti ke tema gelap"}
-      title={isDark ? "Ganti ke tema terang" : "Ganti ke tema gelap"}
+      aria-label={isDark ? t("gantiKeTemaTerang") : t("gantiKeTemaGelap")}
+      title={isDark ? t("gantiKeTemaTerang") : t("gantiKeTemaGelap")}
       onClick={() => setTheme(nextTheme)}
     >
       {isDark ? <Sun /> : <Moon />}

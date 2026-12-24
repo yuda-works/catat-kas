@@ -43,7 +43,7 @@ For feature and architecture work, follow [the change implementation workflow](d
 
 ## Product and domain
 
-- CatatKas is an Indonesian-language personal debt and receivables tracker. Keep user-facing labels, validation messages, and errors in Indonesian, and follow the existing terminology such as _pihak_, _catatan_, _pembayaran_, _Lunas_, and _Belum Lunas_.
+- CatatKas is an Indonesian-language personal debt and receivables tracker. Keep user-facing labels, validation messages, and errors in both Indonesian and English through next-intl. Use Indonesian terminology such as _pihak_, _catatan_, _pembayaran_, _Lunas_, and _Belum Lunas_.
 - Records use `type: "debt" | "receivable"`. A record's outstanding balance and payment status are derived from `total_amount` minus its payments; do not add a separately maintained status or balance that can drift from payment data.
 - Amounts are stored and validated as positive integer IDR values. Preserve the existing date-only `YYYY-MM-DD` handling for transaction, due, and payment dates.
 - The core entities are `people`, `records`, and `payments`. Preserve their ownership relationships and per-user data isolation.

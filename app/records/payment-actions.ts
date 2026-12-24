@@ -1,8 +1,10 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { redirect } from "next/navigation"
+import { getLocale } from "next-intl/server"
 
+import { localizeActionState } from "@/i18n/action-state"
+import { redirect } from "@/i18n/navigation"
 import { isAuthenticated } from "@/lib/auth"
 import { createPayment } from "@/lib/repositories/payments"
 import { createPaymentSchema } from "@/lib/validations/payments"
@@ -18,7 +20,7 @@ export async function createPaymentAction(
   formData: FormData
 ): Promise<PaymentActionState> {
   if (!(await isAuthenticated())) {
-    redirect("/login")
+    redirect({ href: "/login", locale: await getLocale() })
   }
 
   const parsed = createPaymentSchema.safeParse({
@@ -29,29 +31,29 @@ export async function createPaymentAction(
   })
 
   if (!parsed.success) {
-    return {
+    return await localizeActionState({
       success: false,
       message: "Periksa kembali data pembayaran.",
       errors: parsed.error.flatten().fieldErrors as Record<string, string[]>,
-    }
+    })
   }
 
   try {
     await createPayment(parsed.data)
 
-    revalidatePath("/")
-    revalidatePath("/records")
-    revalidatePath(`/records/${parsed.data.record_id}`)
+    revalidatePath("/[locale]", "page")
+    revalidatePath("/[locale]/records", "page")
+    revalidatePath("/[locale]/records/[id]", "page")
 
-    return {
+    return await localizeActionState({
       success: true,
       message: "Pembayaran berhasil dicatat.",
-    }
+    })
   } catch (error) {
-    return {
+    return await localizeActionState({
       success: false,
       message:
         error instanceof Error ? error.message : "Gagal menyimpan pembayaran.",
-    }
+    })
   }
 }

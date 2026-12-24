@@ -1,5 +1,6 @@
 "use client"
 
+import { useLocale, useTranslations } from "next-intl"
 import { useActionState, useEffect } from "react"
 import { toast } from "sonner"
 
@@ -26,6 +27,10 @@ export function PaymentForm({
   remainingBalance,
   onSuccess,
 }: PaymentFormProps) {
+  const locale = useLocale()
+
+  const t = useTranslations("ui")
+
   const [state, formAction, isPending] = useActionState(
     createPaymentAction,
     initialState
@@ -43,14 +48,14 @@ export function PaymentForm({
       <input type="hidden" name="record_id" value={recordId} />
 
       <div className="bg-muted/50 rounded-md border p-3">
-        <p className="text-muted-foreground text-sm">Sisa tagihan</p>
+        <p className="text-muted-foreground text-sm">{t("sisaTagihan")}</p>
         <p className="text-lg font-semibold tabular-nums">
-          {formatRupiah(remainingBalance)}
+          {formatRupiah(remainingBalance, locale)}
         </p>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="amount">Nominal pembayaran (Rp)</Label>
+        <Label htmlFor="amount">{t("nominalPembayaranRp")}</Label>
         <Input
           id="amount"
           name="amount"
@@ -58,7 +63,7 @@ export function PaymentForm({
           min="1"
           max={remainingBalance}
           step="1"
-          placeholder="Contoh: 1000000"
+          placeholder={t("contoh1000000")}
           required
         />
         {state.errors?.amount && (
@@ -67,7 +72,7 @@ export function PaymentForm({
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="payment_date">Tanggal pembayaran</Label>
+        <Label htmlFor="payment_date">{t("tanggalPembayaran")}</Label>
         <Input
           id="payment_date"
           name="payment_date"
@@ -83,11 +88,11 @@ export function PaymentForm({
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="payment_notes">Catatan pembayaran</Label>
+        <Label htmlFor="payment_notes">{t("catatanPembayaran")}</Label>
         <Textarea
           id="payment_notes"
           name="notes"
-          placeholder="Contoh: Cicilan pertama"
+          placeholder={t("contohCicilanPertama")}
           rows={3}
         />
         {state.errors?.notes && (
@@ -106,11 +111,11 @@ export function PaymentForm({
           onClick={onSuccess}
           disabled={isPending}
         >
-          Batal
+          {t("batal")}
         </Button>
 
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Menyimpan..." : "Simpan Pembayaran"}
+          {isPending ? t("menyimpan") : t("simpanPembayaran")}
         </Button>
       </div>
     </form>

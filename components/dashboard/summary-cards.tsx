@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp, CircleCheck, Clock3, Scale } from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
 
 import { Card, CardContent } from "@/components/ui/card"
 import { formatRupiah } from "@/lib/formatters"
@@ -24,44 +25,52 @@ export function SummaryCards({
   totalPaid,
   paymentCount,
 }: SummaryCardsProps) {
+  const locale = useLocale()
+
+  const t = useTranslations("ui")
+
   const summaries = [
     {
-      title: "Sisa Utang",
+      title: t("sisaUtang"),
       value: remainingDebt,
-      description: `Dari total utang ${formatRupiah(totalDebt)}`,
+      description: t("dariTotalUtang", {
+        amount: formatRupiah(totalDebt, locale),
+      }),
       icon: ArrowDown,
       color: "border-l-chart-1",
       iconColor: "bg-chart-1/10 text-chart-1",
     },
     {
-      title: "Sisa Tagihan / Piutang",
+      title: t("sisaTagihanPiutang"),
       value: remainingReceivable,
-      description: `Dari total piutang ${formatRupiah(totalReceivable)}`,
+      description: t("dariTotalPiutang", {
+        amount: formatRupiah(totalReceivable, locale),
+      }),
       icon: ArrowUp,
       color: "border-l-chart-2",
       iconColor: "bg-chart-2/10 text-chart-2",
     },
     {
-      title: "Net Posisi Aktif",
+      title: t("netPosisiAktif"),
       value: netPosition,
-      description: "Sisa piutang dikurangi sisa utang",
+      description: t("sisaPiutangDikurangiSisaUtang"),
       icon: Scale,
       color: "border-l-chart-3",
       iconColor: "bg-chart-3/10 text-chart-3",
     },
     {
-      title: "Segera / Lewat Tempo",
+      title: t("segeraLewatTempo"),
       value: dueCount,
-      description: "Jatuh tempo dalam 7 hari atau sudah lewat",
+      description: t("jatuhTempoDalam7HariAtauSudahLewat"),
       icon: Clock3,
       color: "border-l-chart-4",
       iconColor: "bg-chart-4/10 text-chart-4",
       isCount: true,
     },
     {
-      title: "Total Sudah Dibayar",
+      title: t("totalSudahDibayar"),
       value: totalPaid,
-      description: `${paymentCount} pembayaran tercatat`,
+      description: t("pembayaranTercatat", { count: paymentCount }),
       icon: CircleCheck,
       color: "border-l-chart-5",
       iconColor: "bg-chart-5/10 text-chart-5",
@@ -87,7 +96,7 @@ export function SummaryCards({
                 <p className="mt-2 text-xl font-bold tracking-tight">
                   {"isCount" in item && item.isCount
                     ? item.value
-                    : formatRupiah(item.value)}
+                    : formatRupiah(item.value, locale)}
                 </p>
 
                 <p className="text-muted-foreground mt-1 text-[11px]">

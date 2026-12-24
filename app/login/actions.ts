@@ -1,7 +1,10 @@
 "use server"
 
 import { redirect } from "next/navigation"
+import { getLocale } from "next-intl/server"
 
+import { localizeActionState } from "@/i18n/action-state"
+import { getPathname } from "@/i18n/navigation"
 import { createClient } from "@/lib/supabase/server"
 
 type LoginState = {
@@ -19,7 +22,9 @@ export async function login(
   const password = String(formData.get("password") ?? "")
 
   if (!email || !password) {
-    return { error: "Email dan password wajib diisi." }
+    return await localizeActionState({
+      error: "Email dan password wajib diisi.",
+    })
   }
 
   const supabase = await createClient()
@@ -30,8 +35,8 @@ export async function login(
   })
 
   if (error) {
-    return { error: "Email atau password salah." }
+    return await localizeActionState({ error: "Email atau password salah." })
   }
 
-  redirect("/")
+  redirect(getPathname({ href: "/", locale: await getLocale() }))
 }

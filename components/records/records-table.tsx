@@ -1,7 +1,7 @@
 "use client"
 
 import { Search } from "lucide-react"
-import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
 import { useMemo, useState } from "react"
 
 import { RecordDialog } from "@/components/records/record-dialog"
@@ -23,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { Link } from "@/i18n/navigation"
 import { formatRupiah } from "@/lib/formatters"
 import type { Person } from "@/lib/repositories/people"
 import type { RecordWithPerson } from "@/lib/repositories/records"
@@ -35,10 +36,10 @@ type RecordsTableProps = {
 type RecordFilter = "all" | "debt" | "receivable"
 type RecordStatusFilter = "all" | "unpaid" | "paid"
 
-function formatDate(value: string | null) {
+function formatDate(value: string | null, locale: string) {
   if (!value) return "-"
 
-  return new Intl.DateTimeFormat("id-ID", {
+  return new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -46,6 +47,10 @@ function formatDate(value: string | null) {
 }
 
 export function RecordsTable({ records, people }: RecordsTableProps) {
+  const locale = useLocale()
+
+  const t = useTranslations("ui")
+
   const [dialogOpen, setDialogOpen] = useState(false)
   const [search, setSearch] = useState("")
   const [filter, setFilter] = useState<RecordFilter>("all")
@@ -96,27 +101,29 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
     value: RecordFilter
     label: string
   }[] = [
-    { value: "all", label: "Semua" },
-    { value: "debt", label: "Utang" },
-    { value: "receivable", label: "Piutang" },
+    { value: "all", label: t("semua") },
+    { value: "debt", label: t("utang") },
+    { value: "receivable", label: t("piutang") },
   ]
 
   const statusFilters: {
     value: RecordStatusFilter
     label: string
   }[] = [
-    { value: "all", label: "Semua Status" },
-    { value: "unpaid", label: "Belum Lunas" },
-    { value: "paid", label: "Lunas" },
+    { value: "all", label: t("semuaStatus") },
+    { value: "unpaid", label: t("belumLunas") },
+    { value: "paid", label: t("lunas") },
   ]
 
   return (
     <main className="space-y-6 p-6">
       <div>
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Catatan</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {t("catatan")}
+          </h1>
           <p className="text-muted-foreground text-sm">
-            Kelola seluruh catatan utang dan piutang.
+            {t("kelolaSeluruhCatatanUtangDanPiutang")}
           </p>
         </div>
       </div>
@@ -126,7 +133,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
           <div className="relative w-full sm:max-w-sm">
             <Search className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
             <Input
-              placeholder="Cari judul atau nama pihak..."
+              placeholder={t("cariJudulAtauNamaPihak")}
               value={search}
               onChange={(event) =>
                 resetPage(() => setSearch(event.target.value))
@@ -135,12 +142,16 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             />
           </div>
 
-          <Button onClick={() => setDialogOpen(true)}>Tambah Catatan</Button>
+          <Button onClick={() => setDialogOpen(true)}>
+            {t("tambahCatatan")}
+          </Button>
         </div>
 
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-muted-foreground mr-1 text-sm">Jenis:</span>
+            <span className="text-muted-foreground mr-1 text-sm">
+              {t("jenis2")}
+            </span>
 
             {filters.map((item) => (
               <Button
@@ -154,7 +165,9 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-muted-foreground mr-1 text-sm">Status:</span>
+            <span className="text-muted-foreground mr-1 text-sm">
+              {t("status")}
+            </span>
 
             {statusFilters.map((item) => (
               <Button
@@ -167,7 +180,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             ))}
 
             <span className="text-muted-foreground ml-auto text-sm">
-              {filteredRecords.length} catatan
+              {t("recordCount", { count: filteredRecords.length })}
             </span>
           </div>
         </div>
@@ -177,14 +190,14 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Pihak</TableHead>
-              <TableHead>Judul</TableHead>
-              <TableHead>Jenis</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Progres Pembayaran</TableHead>
-              <TableHead>Tanggal</TableHead>
-              <TableHead>Jatuh Tempo</TableHead>
-              <TableHead className="text-right">Nominal</TableHead>
+              <TableHead>{t("pihak")}</TableHead>
+              <TableHead>{t("judul")}</TableHead>
+              <TableHead>{t("jenis")}</TableHead>
+              <TableHead>{t("status2")}</TableHead>
+              <TableHead>{t("progresPembayaran")}</TableHead>
+              <TableHead>{t("tanggal")}</TableHead>
+              <TableHead>{t("jatuhTempo2")}</TableHead>
+              <TableHead className="text-right">{t("nominal")}</TableHead>
             </TableRow>
           </TableHeader>
 
@@ -196,8 +209,8 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                   className="text-muted-foreground h-24 text-center"
                 >
                   {records.length === 0
-                    ? "Belum ada catatan utang atau piutang."
-                    : "Catatan yang dicari tidak ditemukan."}
+                    ? t("belumAdaCatatanUtangAtauPiutang")
+                    : t("catatanYangDicariTidakDitemukan")}
                 </TableCell>
               </TableRow>
             ) : (
@@ -216,12 +229,15 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                 return (
                   <TableRow key={record.id}>
                     <TableCell className="font-medium">
-                      {record.person?.name ?? "Pihak tidak ditemukan"}
+                      {record.person?.name ?? t("pihakTidakDitemukan")}
                     </TableCell>
 
                     <TableCell>
                       <Link
-                        href={`/records/${record.id}`}
+                        href={{
+                          pathname: "/records/[id]",
+                          params: { id: record.id },
+                        }}
                         className="font-medium underline-offset-4 hover:underline"
                       >
                         {record.title}
@@ -234,13 +250,13 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                           record.type === "debt" ? "bg-red-500" : "bg-green-500"
                         }
                       >
-                        {record.type === "debt" ? "Utang" : "Piutang"}
+                        {record.type === "debt" ? t("utang") : t("piutang")}
                       </Badge>
                     </TableCell>
 
                     <TableCell>
                       <Badge className={isPaid ? "bg-green-500" : "bg-red-500"}>
-                        {isPaid ? "Lunas" : "Belum Lunas"}
+                        {isPaid ? t("lunas") : t("belumLunas")}
                       </Badge>
                     </TableCell>
 
@@ -249,7 +265,9 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                         <div
                           className="bg-muted h-2 overflow-hidden rounded-full"
                           role="progressbar"
-                          aria-label={`Progres pembayaran ${record.title}`}
+                          aria-label={t("progresUntuk", {
+                            title: record.title,
+                          })}
                           aria-valuenow={percentage}
                           aria-valuemin={0}
                           aria-valuemax={100}
@@ -260,18 +278,20 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                           />
                         </div>
                         <p className="text-muted-foreground text-xs tabular-nums">
-                          {formatRupiah(totalPaid)} /{" "}
-                          {formatRupiah(totalAmount)}
+                          {formatRupiah(totalPaid, locale)} /{" "}
+                          {formatRupiah(totalAmount, locale)}
                         </p>
                       </div>
                     </TableCell>
 
-                    <TableCell>{formatDate(record.transaction_date)}</TableCell>
+                    <TableCell>
+                      {formatDate(record.transaction_date, locale)}
+                    </TableCell>
 
-                    <TableCell>{formatDate(record.due_date)}</TableCell>
+                    <TableCell>{formatDate(record.due_date, locale)}</TableCell>
 
                     <TableCell className="text-right font-medium tabular-nums">
-                      {formatRupiah(Number(record.total_amount))}
+                      {formatRupiah(Number(record.total_amount), locale)}
                     </TableCell>
                   </TableRow>
                 )
@@ -282,7 +302,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
       </div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 text-sm">
-          <span className="text-muted-foreground">Baris per halaman</span>
+          <span className="text-muted-foreground">{t("barisPerHalaman")}</span>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
@@ -313,7 +333,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             {filteredRecords.length === 0
               ? "0"
               : `${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, filteredRecords.length)}`}{" "}
-            dari {filteredRecords.length}
+            {t("dari")} {filteredRecords.length}
           </span>
         </div>
         <div className="flex items-center justify-end gap-2">
@@ -323,10 +343,10 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             disabled={currentPage <= 1}
             onClick={() => setPage(currentPage - 1)}
           >
-            Sebelumnya
+            {t("sebelumnya")}
           </Button>
           <span className="text-muted-foreground text-sm">
-            Halaman {currentPage} dari {pageCount}
+            {t("pageOf", { page: currentPage, total: pageCount })}
           </span>
           <Button
             variant="outline"
@@ -334,7 +354,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             disabled={currentPage >= pageCount}
             onClick={() => setPage(currentPage + 1)}
           >
-            Berikutnya
+            {t("berikutnya")}
           </Button>
         </div>
       </div>

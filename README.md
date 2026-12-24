@@ -1,6 +1,6 @@
 # CatatKas
 
-CatatKas is a personal debt and receivables tracker with an Indonesian-language interface. It helps you keep a record of who owes money, what you owe, repayments, outstanding balances, and due dates.
+CatatKas is a personal debt and receivables tracker with an Indonesian and English interface. It helps you keep a record of who owes money, what you owe, repayments, outstanding balances, and due dates.
 
 ## Features
 
@@ -12,7 +12,7 @@ CatatKas is a personal debt and receivables tracker with an Indonesian-language 
 - View remaining balances, repayment progress, upcoming or overdue items, and recent activity on the dashboard.
 - Filter dashboard records by all time, the last seven days, the current month, or the current year.
 
-The interface is in Indonesian. Record status is derived from the total of its payments: a record is marked **Lunas** when payments meet its original amount, and **Belum Lunas** while a balance remains.
+Use the language selector in the header to switch between Bahasa Indonesia and English. URLs include `/id` or `/en`. Indonesian is the default. Amounts remain in IDR and user-entered text remains unchanged. See [ADR 0004](docs/decisions/0004-use-next-intl-for-localization.md) for the architecture. Record status is derived from the total of its payments: a record is marked **Lunas** when payments meet its original amount, and **Belum Lunas** while a balance remains.
 
 ## Tech stack
 
@@ -21,6 +21,7 @@ The interface is in Indonesian. Record status is derived from the total of its p
 - Supabase Auth and PostgreSQL
 - Tailwind CSS and shadcn/ui
 - Recharts
+- next-intl
 - Zod
 - pnpm
 
@@ -59,23 +60,27 @@ The interface is in Indonesian. Record status is derived from the total of its p
 
 ## Available commands
 
-| Command             | Description                                   |
-| ------------------- | --------------------------------------------- |
-| `pnpm dev`          | Start the Next.js development server.         |
-| `pnpm build`        | Build the production app.                     |
-| `pnpm start`        | Serve a production build.                     |
-| `pnpm lint`         | Run ESLint.                                   |
-| `pnpm typecheck`    | Run TypeScript checks without emitting files. |
-| `pnpm format`       | Format files with Prettier.                   |
-| `pnpm format:check` | Check formatting with Prettier.               |
+| Command             | Description                                       |
+| ------------------- | ------------------------------------------------- |
+| `pnpm dev`          | Start the Next.js development server.             |
+| `pnpm build`        | Build the production app.                         |
+| `pnpm start`        | Serve a production build.                         |
+| `pnpm lint`         | Run ESLint.                                       |
+| `pnpm i18n:check`   | Check locale catalog keys and message formatting. |
+| `pnpm typecheck`    | Run TypeScript checks without emitting files.     |
+| `pnpm format`       | Format files with Prettier.                       |
+| `pnpm format:check` | Check formatting with Prettier.                   |
 
 ## Project structure
 
 ```text
 app/                 Pages, route handlers, and server actions
-  login/             Sign-in page and action
-  people/            People management
-  records/           Records, payment actions, and record details
+  [locale]/          Localized pages and layout
+  login/             Sign-in action
+  people/            People actions
+  records/           Record and payment actions
+i18n/                Locale routing, navigation, and request configuration
+messages/            Indonesian and English message catalogs
 components/          Dashboard, layout, people, records, and UI components
 lib/
   repositories/      Supabase data access

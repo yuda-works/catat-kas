@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "next-intl"
+
 import { PaymentForm } from "@/components/records/payment-form"
 import {
   Dialog,
@@ -22,13 +24,15 @@ export function PaymentDialog({
   open,
   onOpenChange,
 }: PaymentDialogProps) {
+  const t = useTranslations("ui")
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Tambah Pembayaran</DialogTitle>
+          <DialogTitle>{t("tambahPembayaran")}</DialogTitle>
           <DialogDescription>
-            Catat pembayaran atau cicilan untuk catatan ini.
+            {t("catatPembayaranAtauCicilanUntukCatatanIni")}
           </DialogDescription>
         </DialogHeader>
 

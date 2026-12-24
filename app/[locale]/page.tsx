@@ -1,9 +1,10 @@
-import { redirect } from "next/navigation"
 import { connection } from "next/server"
+import { getLocale } from "next-intl/server"
 import { Suspense } from "react"
 
 import { DashboardContent } from "@/components/dashboard/dashboard-content"
 import { AppHeader } from "@/components/layout/app-header"
+import { redirect } from "@/i18n/navigation"
 import { isAuthenticated } from "@/lib/auth"
 import { getPeople } from "@/lib/repositories/people"
 
@@ -17,7 +18,7 @@ async function ProtectedHome({ searchParams }: PageProps) {
   await connection()
 
   if (!(await isAuthenticated())) {
-    redirect("/login")
+    redirect({ href: "/login", locale: await getLocale() })
   }
 
   const params = await searchParams

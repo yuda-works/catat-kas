@@ -1,5 +1,5 @@
-export function formatRupiah(value: number): string {
-  return new Intl.NumberFormat("id-ID", {
+export function formatRupiah(value: number, locale = "id-ID"): string {
+  return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: "IDR",
     maximumFractionDigits: 0,

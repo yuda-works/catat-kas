@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "next-intl"
+
 import { RecordForm } from "@/components/records/record-form"
 import {
   Dialog,
@@ -21,13 +23,15 @@ export function RecordDialog({
   open,
   onOpenChange,
 }: RecordDialogProps) {
+  const t = useTranslations("ui")
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Tambah Catatan</DialogTitle>
+          <DialogTitle>{t("tambahCatatan")}</DialogTitle>
           <DialogDescription>
-            Masukkan informasi utang atau piutang baru.
+            {t("masukkanInformasiUtangAtauPiutangBaru")}
           </DialogDescription>
         </DialogHeader>
 

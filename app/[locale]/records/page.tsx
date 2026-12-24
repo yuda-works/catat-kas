@@ -1,43 +1,32 @@
-import { redirect } from "next/navigation"
 import { connection } from "next/server"
+import { getLocale } from "next-intl/server"
 import { Suspense } from "react"
 
 import { AppHeader } from "@/components/layout/app-header"
-import { PeopleTable } from "@/components/people/people-table"
+import { RecordsTable } from "@/components/records/records-table"
+import { redirect } from "@/i18n/navigation"
 import { isAuthenticated } from "@/lib/auth"
 import { getPeople } from "@/lib/repositories/people"
+import { getRecords } from "@/lib/repositories/records"
 
-async function PeopleContent() {
+async function RecordsContent() {
   await connection()
 
   if (!(await isAuthenticated())) {
-    redirect("/login")
+    redirect({ href: "/login", locale: await getLocale() })
   }
 
-  const people = await getPeople()
+  const [records, people] = await Promise.all([getRecords(), getPeople()])
 
   return (
     <>
       <AppHeader people={people} />
-      <main className="space-y-6 p-6">
-        <div>
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">
-              Daftar Pihak
-            </h1>
-            <p className="text-muted-foreground text-sm">
-              Kelola data orang atau pihak yang terlibat dalam catatan keuangan.
-            </p>
-          </div>
-        </div>
-
-        <PeopleTable people={people} />
-      </main>
+      <RecordsTable records={records} people={people} />
     </>
   )
 }
 
-export default function PeoplePage() {
+export default function RecordsPage() {
   return (
     <Suspense
       fallback={
@@ -48,7 +37,7 @@ export default function PeoplePage() {
         </main>
       }
     >
-      <PeopleContent />
+      <RecordsContent />
     </Suspense>
   )
 }

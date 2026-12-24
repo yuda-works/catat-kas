@@ -27,7 +27,7 @@ Update `README.md` when setup, configuration, commands, deployment, or the docum
 ## 3. Implement the change
 
 - Follow the repository's `AGENTS.md` guidance and existing app patterns. Read the relevant installed Next.js guide under `node_modules/next/dist/docs/` before changing Next.js code, as required by the generated Next.js instructions in `AGENTS.md`.
-- For input and behavior changes, keep Zod validation, server actions, repositories, and UI aligned. Keep user-facing text and validation messages in Indonesian.
+- For input and behavior changes, keep Zod validation, server actions, repositories, and UI aligned. Localize user-facing text and validation messages through next-intl.
 - For database changes, add an ordered migration under `supabase/migrations/`. Include appropriate row-level security and ownership constraints, preserve existing data where relevant, and update `lib/database.types.ts` and application code to match.
 - Keep financial invariants enforced at the database boundary where required. In particular, create payments through the `public.create_payment` RPC so concurrent overpayments are rejected by the database.
 - Update or add UI states for success, validation errors, empty results, and loading where the change affects interactive flows. Preserve accessibility and per-user data isolation.

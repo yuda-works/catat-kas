@@ -1,5 +1,6 @@
 "use client"
 
+import { useLocale, useTranslations } from "next-intl"
 import {
   CartesianGrid,
   Line,
@@ -28,14 +29,18 @@ type MonthlyOverviewProps = {
 }
 
 export function MonthlyOverview({ monthlyData }: MonthlyOverviewProps) {
+  const locale = useLocale()
+
+  const t = useTranslations("ui")
+
   return (
     <Card className="shadow-sm">
       <CardHeader>
         <CardTitle className="text-sm">
-          Rekap Bulanan Berdasarkan Jatuh Tempo
+          {t("rekapBulananBerdasarkanJatuhTempo")}
         </CardTitle>
         <CardDescription>
-          Sisa nominal utang dan piutang berdasarkan bulan jatuh tempo
+          {t("sisaNominalUtangDanPiutangBerdasarkanBulanJatuhTempo")}
         </CardDescription>
       </CardHeader>
 
@@ -43,11 +48,12 @@ export function MonthlyOverview({ monthlyData }: MonthlyOverviewProps) {
         {monthlyData.length === 0 ? (
           <div className="flex min-h-48 flex-col items-center justify-center gap-2 text-center">
             <p className="text-muted-foreground text-sm font-medium">
-              Belum ada data bulanan
+              {t("belumAdaDataBulanan")}
             </p>
             <p className="text-muted-foreground text-xs">
-              Grafik akan tersedia setelah catatan dengan jatuh tempo dan saldo
-              belum lunas ditambahkan.
+              {t(
+                "grafikAkanTersediaSetelahCatatanDenganJatuhTempoDanSaldoBelumLunasDitambahkan"
+              )}
             </p>
           </div>
         ) : (
@@ -66,7 +72,11 @@ export function MonthlyOverview({ monthlyData }: MonthlyOverviewProps) {
                 />
                 <YAxis
                   fontSize={11}
-                  tickFormatter={(value) => `${value / 1000000} jt`}
+                  tickFormatter={(value) =>
+                    new Intl.NumberFormat(locale, {
+                      notation: "compact",
+                    }).format(value)
+                  }
                   stroke="var(--muted-foreground)"
                 />
                 <Tooltip
@@ -76,12 +86,12 @@ export function MonthlyOverview({ monthlyData }: MonthlyOverviewProps) {
                     borderRadius: "var(--radius)",
                     color: "var(--popover-foreground)",
                   }}
-                  formatter={(value) => formatRupiah(Number(value))}
+                  formatter={(value) => formatRupiah(Number(value), locale)}
                 />
                 <Line
                   type="monotone"
                   dataKey="hutang"
-                  name="Sisa Utang"
+                  name={t("sisaUtang")}
                   stroke="var(--chart-1)"
                   strokeWidth={2}
                   dot={{ r: 3 }}
@@ -89,7 +99,7 @@ export function MonthlyOverview({ monthlyData }: MonthlyOverviewProps) {
                 <Line
                   type="monotone"
                   dataKey="piutang"
-                  name="Sisa Piutang"
+                  name={t("sisaPiutang")}
                   stroke="var(--chart-2)"
                   strokeWidth={2}
                   dot={{ r: 3 }}

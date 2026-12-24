@@ -1,7 +1,7 @@
 "use client"
 
 import { Search } from "lucide-react"
-import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { useMemo, useState, useTransition } from "react"
 import { toast } from "sonner"
 
@@ -24,6 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { useRouter } from "@/i18n/navigation"
 import type { Person } from "@/lib/repositories/people"
 
 type PeopleTableProps = {
@@ -31,6 +32,8 @@ type PeopleTableProps = {
 }
 
 export function PeopleTable({ people }: PeopleTableProps) {
+  const t = useTranslations("ui")
+
   const router = useRouter()
 
   const [selectedPerson, setSelectedPerson] = useState<Person | null>(null)
@@ -58,9 +61,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
   )
 
   function handleDelete(id: string) {
-    const confirmed = window.confirm(
-      "Apakah Anda yakin ingin menghapus pihak ini?"
-    )
+    const confirmed = window.confirm(t("apakahAndaYakinInginMenghapusPihakIni"))
 
     if (!confirmed) return
 
@@ -74,7 +75,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
         toast.success(result.message)
         router.refresh()
       } else {
-        toast.error(result.message ?? "Gagal menghapus pihak.")
+        toast.error(result.message ?? t("gagalMenghapusPihak"))
       }
     })
   }
@@ -95,7 +96,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
         <div className="relative w-full sm:max-w-sm">
           <Search className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
           <Input
-            placeholder="Cari nama pihak..."
+            placeholder={t("cariNamaPihak")}
             value={search}
             onChange={(event) => {
               setSearch(event.target.value)
@@ -105,14 +106,17 @@ export function PeopleTable({ people }: PeopleTableProps) {
           />
         </div>
 
-        <Button onClick={handleAdd}>Tambah Pihak</Button>
+        <Button onClick={handleAdd}>{t("tambahPihak")}</Button>
       </div>
 
       <div className="flex items-center justify-between">
         <p className="text-muted-foreground text-sm">
           {search.trim()
-            ? `${filteredPeople.length} dari ${people.length} pihak`
-            : `${people.length} pihak terdaftar`}
+            ? t("peopleSearchCount", {
+                found: filteredPeople.length,
+                total: people.length,
+              })
+            : t("peopleCount", { count: people.length })}
         </p>
       </div>
 
@@ -120,10 +124,10 @@ export function PeopleTable({ people }: PeopleTableProps) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Nama</TableHead>
-              <TableHead>Nomor Telepon</TableHead>
-              <TableHead>Catatan</TableHead>
-              <TableHead className="text-right">Aksi</TableHead>
+              <TableHead>{t("nama")}</TableHead>
+              <TableHead>{t("nomorTelepon2")}</TableHead>
+              <TableHead>{t("catatan")}</TableHead>
+              <TableHead className="text-right">{t("aksi")}</TableHead>
             </TableRow>
           </TableHeader>
 
@@ -135,8 +139,8 @@ export function PeopleTable({ people }: PeopleTableProps) {
                   className="text-muted-foreground h-24 text-center"
                 >
                   {search.trim()
-                    ? "Pihak yang dicari tidak ditemukan."
-                    : "Belum ada data pihak."}
+                    ? t("pihakYangDicariTidakDitemukan")
+                    : t("belumAdaDataPihak")}
                 </TableCell>
               </TableRow>
             ) : (
@@ -154,7 +158,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
                         size="sm"
                         onClick={() => handleEdit(person)}
                       >
-                        Edit
+                        {t("edit")}
                       </Button>
 
                       <Button
@@ -163,7 +167,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
                         disabled={isPending}
                         onClick={() => handleDelete(person.id)}
                       >
-                        Hapus
+                        {t("hapus")}
                       </Button>
                     </div>
                   </TableCell>
@@ -176,7 +180,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 text-sm">
-          <span className="text-muted-foreground">Baris per halaman</span>
+          <span className="text-muted-foreground">{t("barisPerHalaman")}</span>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
@@ -207,7 +211,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
             {filteredPeople.length === 0
               ? "0"
               : `${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, filteredPeople.length)}`}{" "}
-            dari {filteredPeople.length}
+            {t("dari")} {filteredPeople.length}
           </span>
         </div>
         <div className="flex items-center justify-end gap-2">
@@ -217,10 +221,10 @@ export function PeopleTable({ people }: PeopleTableProps) {
             disabled={currentPage <= 1}
             onClick={() => setPage(currentPage - 1)}
           >
-            Sebelumnya
+            {t("sebelumnya")}
           </Button>
           <span className="text-muted-foreground text-sm">
-            Halaman {currentPage} dari {pageCount}
+            {t("pageOf", { page: currentPage, total: pageCount })}
           </span>
           <Button
             variant="outline"
@@ -228,7 +232,7 @@ export function PeopleTable({ people }: PeopleTableProps) {
             disabled={currentPage >= pageCount}
             onClick={() => setPage(currentPage + 1)}
           >
-            Berikutnya
+            {t("berikutnya")}
           </Button>
         </div>
       </div>

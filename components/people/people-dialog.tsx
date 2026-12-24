@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "next-intl"
+
 import { PeopleForm } from "@/components/people/people-form"
 import {
   Dialog,
@@ -21,18 +23,22 @@ export function PeopleDialog({
   open,
   onOpenChange,
 }: PeopleDialogProps) {
+  const t = useTranslations("ui")
+
   const isEditing = Boolean(person)
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{isEditing ? "Edit Pihak" : "Tambah Pihak"}</DialogTitle>
+          <DialogTitle>
+            {isEditing ? t("editPihak") : t("tambahPihak")}
+          </DialogTitle>
 
           <DialogDescription>
             {isEditing
-              ? "Perbarui informasi pihak berikut."
-              : "Masukkan informasi pihak yang ingin ditambahkan."}
+              ? t("perbaruiInformasiPihakBerikut")
+              : t("masukkanInformasiPihakYangInginDitambahkan")}
           </DialogDescription>
         </DialogHeader>
 

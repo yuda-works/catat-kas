@@ -1,8 +1,9 @@
 import { CalendarClock, History } from "lucide-react"
-import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
 
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Link } from "@/i18n/navigation"
 import { formatRupiah } from "@/lib/formatters"
 import type { RecordWithPerson } from "@/lib/repositories/records"
 
@@ -11,10 +12,10 @@ type DashboardActivityProps = {
   recentRecords: RecordWithPerson[]
 }
 
-function formatDate(value: string | null) {
+function formatDate(value: string | null, locale: string) {
   if (!value) return "-"
 
-  return new Intl.DateTimeFormat("id-ID", {
+  return new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -42,19 +43,25 @@ export function DashboardActivity({
   upcomingRecords,
   recentRecords,
 }: DashboardActivityProps) {
+  const locale = useLocale()
+
+  const t = useTranslations("ui")
+
   return (
     <section className="grid gap-4 md:grid-cols-2">
       <Card className="shadow-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-sm">
             <CalendarClock className="text-muted-foreground size-4" />
-            Prioritas Jatuh Tempo Terdekat
+            {t("prioritasJatuhTempoTerdekat")}
           </CardTitle>
         </CardHeader>
 
         <CardContent>
           {upcomingRecords.length === 0 ? (
-            <ActivityEmpty message="Belum ada catatan yang perlu diperhatikan." />
+            <ActivityEmpty
+              message={t("belumAdaCatatanYangPerluDiperhatikan")}
+            />
           ) : (
             <div className="space-y-3">
               {upcomingRecords.map((record) => {
@@ -64,7 +71,10 @@ export function DashboardActivity({
                 return (
                   <Link
                     key={record.id}
-                    href={`/records/${record.id}`}
+                    href={{
+                      pathname: "/records/[id]",
+                      params: { id: record.id },
+                    }}
                     className="hover:bg-accent block rounded-md border p-3 transition-colors"
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -73,21 +83,21 @@ export function DashboardActivity({
                           {record.title}
                         </p>
                         <p className="text-muted-foreground mt-1 text-xs">
-                          {record.person?.name ?? "Pihak tidak ditemukan"}
+                          {record.person?.name ?? t("pihakTidakDitemukan")}
                         </p>
                       </div>
 
                       <Badge variant={isOverdue ? "destructive" : "outline"}>
-                        {isOverdue ? "Terlambat" : "Belum Lunas"}
+                        {isOverdue ? "Terlambat" : t("belumLunas")}
                       </Badge>
                     </div>
 
                     <div className="mt-2 flex items-center justify-between gap-2 text-xs">
                       <span className="text-muted-foreground">
-                        Jatuh tempo: {formatDate(record.due_date)}
+                        {t("jatuhTempo")} {formatDate(record.due_date, locale)}
                       </span>
                       <span className="font-semibold tabular-nums">
-                        {formatRupiah(getRemaining(record))}
+                        {formatRupiah(getRemaining(record), locale)}
                       </span>
                     </div>
                   </Link>
@@ -102,13 +112,13 @@ export function DashboardActivity({
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-sm">
             <History className="text-muted-foreground size-4" />
-            Catatan Terbaru
+            {t("catatanTerbaru")}
           </CardTitle>
         </CardHeader>
 
         <CardContent>
           {recentRecords.length === 0 ? (
-            <ActivityEmpty message="Belum ada aktivitas pencatatan." />
+            <ActivityEmpty message={t("belumAdaAktivitasPencatatan")} />
           ) : (
             <div className="space-y-3">
               {recentRecords.map((record) => {
@@ -118,7 +128,10 @@ export function DashboardActivity({
                 return (
                   <Link
                     key={record.id}
-                    href={`/records/${record.id}`}
+                    href={{
+                      pathname: "/records/[id]",
+                      params: { id: record.id },
+                    }}
                     className="hover:bg-accent block rounded-md border p-3 transition-colors"
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -127,22 +140,22 @@ export function DashboardActivity({
                           {record.title}
                         </p>
                         <p className="text-muted-foreground mt-1 text-xs">
-                          {record.person?.name ?? "Pihak tidak ditemukan"}
+                          {record.person?.name ?? t("pihakTidakDitemukan")}
                         </p>
                       </div>
 
                       <Badge variant={isPaid ? "default" : "outline"}>
-                        {isPaid ? "Lunas" : "Belum Lunas"}
+                        {isPaid ? t("lunas") : t("belumLunas")}
                       </Badge>
                     </div>
 
                     <div className="mt-2 flex items-center justify-between gap-2 text-xs">
                       <span className="text-muted-foreground">
-                        {record.type === "debt" ? "Utang" : "Piutang"} ·{" "}
-                        {formatDate(record.transaction_date)}
+                        {record.type === "debt" ? t("utang") : t("piutang")} ·{" "}
+                        {formatDate(record.transaction_date, locale)}
                       </span>
                       <span className="font-semibold tabular-nums">
-                        {formatRupiah(Number(record.total_amount))}
+                        {formatRupiah(Number(record.total_amount), locale)}
                       </span>
                     </div>
                   </Link>

@@ -1,8 +1,10 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { redirect } from "next/navigation"
+import { getLocale } from "next-intl/server"
 
+import { localizeActionState } from "@/i18n/action-state"
+import { redirect } from "@/i18n/navigation"
 import { isAuthenticated } from "@/lib/auth"
 import { createRecord } from "@/lib/repositories/records"
 import { createRecordSchema } from "@/lib/validations/records"
@@ -18,7 +20,7 @@ export async function createRecordAction(
   formData: FormData
 ): Promise<RecordActionState> {
   if (!(await isAuthenticated())) {
-    redirect("/login")
+    redirect({ href: "/login", locale: await getLocale() })
   }
 
   const amount = Number(formData.get("total_amount"))
@@ -34,27 +36,27 @@ export async function createRecordAction(
   })
 
   if (!parsed.success) {
-    return {
+    return await localizeActionState({
       success: false,
       message: "Periksa kembali data yang dimasukkan.",
       errors: parsed.error.flatten().fieldErrors as Record<string, string[]>,
-    }
+    })
   }
 
   try {
     await createRecord(parsed.data)
 
-    revalidatePath("/")
-    revalidatePath("/records")
+    revalidatePath("/[locale]", "page")
+    revalidatePath("/[locale]/records", "page")
 
-    return {
+    return await localizeActionState({
       success: true,
       message: "Catatan berhasil ditambahkan.",
-    }
+    })
   } catch {
-    return {
+    return await localizeActionState({
       success: false,
       message: "Gagal menambahkan catatan. Silakan coba kembali.",
-    }
+    })
   }
 }

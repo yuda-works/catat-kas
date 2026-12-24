@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useActionState, useEffect, useState } from "react"
 import { toast } from "sonner"
 
@@ -28,6 +29,8 @@ type RecordFormProps = {
 const initialState: RecordActionState = {}
 
 export function RecordForm({ people, onSuccess }: RecordFormProps) {
+  const t = useTranslations("ui")
+
   const [personId, setPersonId] = useState("")
   const [recordType, setRecordType] = useState("debt")
   const [state, formAction, isPending] = useActionState(
@@ -45,7 +48,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
   return (
     <form action={formAction} className="space-y-4">
       <div className="space-y-2">
-        <Label htmlFor="person_id">Pihak</Label>
+        <Label htmlFor="person_id">{t("pihak")}</Label>
         <input type="hidden" name="person_id" value={personId} />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -57,7 +60,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
               aria-required="true"
             >
               {people.find((person) => person.id === personId)?.name ??
-                "Pilih pihak"}
+                t("pilihPihak")}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -84,7 +87,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="type">Jenis catatan</Label>
+        <Label htmlFor="type">{t("jenisCatatan")}</Label>
         <input type="hidden" name="type" value={recordType} />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -94,7 +97,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
               variant="outline"
               className="h-9 w-full justify-between font-normal"
             >
-              {recordType === "debt" ? "Utang" : "Piutang"}
+              {recordType === "debt" ? t("utang") : t("piutang")}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -105,9 +108,11 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
               value={recordType}
               onValueChange={setRecordType}
             >
-              <DropdownMenuRadioItem value="debt">Utang</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="debt">
+                {t("utang")}
+              </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="receivable">
-                Piutang
+                {t("piutang")}
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
           </DropdownMenuContent>
@@ -118,11 +123,11 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="title">Judul catatan</Label>
+        <Label htmlFor="title">{t("judulCatatan")}</Label>
         <Input
           id="title"
           name="title"
-          placeholder="Contoh: Pinjaman modal"
+          placeholder={t("contohPinjamanModal")}
           required
         />
         {state.errors?.title && (
@@ -131,7 +136,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="total_amount">Nominal (Rp)</Label>
+        <Label htmlFor="total_amount">{t("nominalRp")}</Label>
         <Input
           id="total_amount"
           name="total_amount"
@@ -150,7 +155,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="transaction_date">Tanggal transaksi</Label>
+          <Label htmlFor="transaction_date">{t("tanggalTransaksi2")}</Label>
           <Input
             id="transaction_date"
             name="transaction_date"
@@ -166,7 +171,7 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="due_date">Jatuh tempo (opsional)</Label>
+          <Label htmlFor="due_date">{t("jatuhTempoOpsional")}</Label>
           <Input id="due_date" name="due_date" type="date" />
           {state.errors?.due_date && (
             <p className="text-destructive text-sm">
@@ -177,11 +182,11 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="notes">Catatan tambahan</Label>
+        <Label htmlFor="notes">{t("catatanTambahan2")}</Label>
         <Textarea
           id="notes"
           name="notes"
-          placeholder="Tambahkan keterangan jika diperlukan..."
+          placeholder={t("tambahkanKeteranganJikaDiperlukan")}
           rows={3}
         />
         {state.errors?.notes && (
@@ -200,10 +205,10 @@ export function RecordForm({ people, onSuccess }: RecordFormProps) {
           onClick={onSuccess}
           disabled={isPending}
         >
-          Batal
+          {t("batal")}
         </Button>
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Menyimpan..." : "Simpan Catatan"}
+          {isPending ? t("menyimpan") : t("simpanCatatan")}
         </Button>
       </div>
     </form>

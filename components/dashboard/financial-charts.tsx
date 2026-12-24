@@ -1,5 +1,6 @@
 "use client"
 
+import { useLocale, useTranslations } from "next-intl"
 import {
   Bar,
   BarChart,
@@ -37,6 +38,8 @@ type FinancialChartsProps = {
 const COLORS = ["var(--chart-5)", "var(--chart-4)"]
 
 function EmptyChart({ message }: { message: string }) {
+  const t = useTranslations("ui")
+
   return (
     <div className="flex min-h-52 flex-col items-center justify-center gap-2 text-center">
       <div className="bg-muted flex size-10 items-center justify-center rounded-full">
@@ -44,7 +47,7 @@ function EmptyChart({ message }: { message: string }) {
       </div>
 
       <p className="text-muted-foreground text-sm font-medium">
-        Belum ada data
+        {t("belumAdaData")}
       </p>
 
       <p className="text-muted-foreground max-w-56 text-xs">{message}</p>
@@ -56,6 +59,10 @@ export function FinancialCharts({
   comparisonData,
   statusData,
 }: FinancialChartsProps) {
+  const locale = useLocale()
+
+  const t = useTranslations("ui")
+
   const hasComparisonData = comparisonData.some(
     (item) => item.hutang > 0 || item.piutang > 0
   )
@@ -65,16 +72,20 @@ export function FinancialCharts({
       <Card className="shadow-sm">
         <CardHeader>
           <CardTitle className="text-sm">
-            Perbandingan Sisa Utang vs Piutang
+            {t("perbandinganSisaUtangVsPiutang")}
           </CardTitle>
           <CardDescription>
-            Perbandingan nominal yang masih belum lunas
+            {t("perbandinganNominalYangMasihBelumLunas")}
           </CardDescription>
         </CardHeader>
 
         <CardContent>
           {!hasComparisonData ? (
-            <EmptyChart message="Grafik akan muncul setelah kamu memiliki catatan dengan saldo yang belum lunas." />
+            <EmptyChart
+              message={t(
+                "grafikAkanMunculSetelahKamuMemilikiCatatanDenganSaldoYangBelumLunas"
+              )}
+            />
           ) : (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
@@ -91,7 +102,11 @@ export function FinancialCharts({
                   />
                   <YAxis
                     fontSize={11}
-                    tickFormatter={(value) => `${value / 1000000} jt`}
+                    tickFormatter={(value) =>
+                      new Intl.NumberFormat(locale, {
+                        notation: "compact",
+                      }).format(value)
+                    }
                     stroke="var(--muted-foreground)"
                   />
                   <Tooltip
@@ -101,17 +116,17 @@ export function FinancialCharts({
                       borderRadius: "var(--radius)",
                       color: "var(--popover-foreground)",
                     }}
-                    formatter={(value) => formatRupiah(Number(value))}
+                    formatter={(value) => formatRupiah(Number(value), locale)}
                   />
                   <Bar
                     dataKey="hutang"
-                    name="Sisa Utang"
+                    name={t("sisaUtang")}
                     fill="var(--chart-1)"
                     radius={[4, 4, 0, 0]}
                   />
                   <Bar
                     dataKey="piutang"
-                    name="Sisa Piutang"
+                    name={t("sisaPiutang")}
                     fill="var(--chart-2)"
                     radius={[4, 4, 0, 0]}
                   />
@@ -124,15 +139,19 @@ export function FinancialCharts({
 
       <Card className="shadow-sm">
         <CardHeader>
-          <CardTitle className="text-sm">Distribusi Status Catatan</CardTitle>
+          <CardTitle className="text-sm">
+            {t("distribusiStatusCatatan")}
+          </CardTitle>
           <CardDescription>
-            Jumlah catatan berdasarkan status pembayaran
+            {t("jumlahCatatanBerdasarkanStatusPembayaran")}
           </CardDescription>
         </CardHeader>
 
         <CardContent>
           {statusData.length === 0 ? (
-            <EmptyChart message="Distribusi status akan tersedia setelah transaksi dicatat." />
+            <EmptyChart
+              message={t("distribusiStatusAkanTersediaSetelahTransaksiDicatat")}
+            />
           ) : (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">

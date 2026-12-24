@@ -1,4 +1,5 @@
-import Link from "next/link"
+import { getLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 import { DashboardActivity } from "@/components/dashboard/dashboard-activity"
 import { FinancialCharts } from "@/components/dashboard/financial-charts"
@@ -6,6 +7,7 @@ import { MonthlyOverview } from "@/components/dashboard/monthly-overview"
 import { RepaymentProgress } from "@/components/dashboard/repayment-progress"
 import { SummaryCards } from "@/components/dashboard/summary-cards"
 import { Button } from "@/components/ui/button"
+import { Link } from "@/i18n/navigation"
 import { getRecords } from "@/lib/repositories/records"
 
 type DashboardPeriod = "all" | "7d" | "month" | "year"
@@ -15,6 +17,10 @@ type DashboardContentProps = {
 }
 
 export async function DashboardContent({ period }: DashboardContentProps) {
+  const locale = await getLocale()
+
+  const t = await getTranslations("ui")
+
   const allRecords = await getRecords()
 
   const today = new Date()
@@ -103,7 +109,7 @@ export async function DashboardContent({ period }: DashboardContentProps) {
 
   const comparisonData = [
     {
-      name: "Sisa Saldo",
+      name: t("sisaSaldo"),
       hutang: summaries.remainingDebt,
       piutang: summaries.remainingReceivable,
     },
@@ -121,8 +127,8 @@ export async function DashboardContent({ period }: DashboardContentProps) {
   const unpaidCount = records.length - paidCount
 
   const statusData = [
-    { name: "Lunas", value: paidCount },
-    { name: "Belum Lunas", value: unpaidCount },
+    { name: t("lunas"), value: paidCount },
+    { name: t("belumLunas"), value: unpaidCount },
   ].filter((item) => item.value > 0)
 
   const monthlyMap = new Map<
@@ -145,7 +151,7 @@ export async function DashboardContent({ period }: DashboardContentProps) {
     const [year, month] = record.due_date.split("-")
     const key = `${year}-${month}`
 
-    const monthLabel = new Intl.DateTimeFormat("id-ID", {
+    const monthLabel = new Intl.DateTimeFormat(locale, {
       month: "short",
       year: "numeric",
       timeZone: "UTC",
@@ -204,21 +210,23 @@ export async function DashboardContent({ period }: DashboardContentProps) {
   return (
     <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6">
       <div>
-        <h1 className="text-xl font-bold tracking-tight">Dasbor Ringkasan</h1>
+        <h1 className="text-xl font-bold tracking-tight">
+          {t("dasborRingkasan")}
+        </h1>
         <p className="text-muted-foreground mt-1 text-sm">
-          Pantau arus utang, tagihan/piutang, dan jatuh tempo Anda.
+          {t("pantauArusUtangTagihanPiutangDanJatuhTempoAnda")}
         </p>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-medium">Periode Laporan</p>
+        <p className="text-sm font-medium">{t("periodeLaporan")}</p>
 
         <div className="flex flex-wrap gap-2">
           {[
-            { value: "all", label: "Semua Waktu" },
-            { value: "7d", label: "7 Hari" },
-            { value: "month", label: "Bulan Ini" },
-            { value: "year", label: "Tahun Ini" },
+            { value: "all", label: t("semuaWaktu") },
+            { value: "7d", label: t("7Hari") },
+            { value: "month", label: t("bulanIni") },
+            { value: "year", label: t("tahunIni") },
           ].map((item) => (
             <Button
               key={item.value}
@@ -227,7 +235,11 @@ export async function DashboardContent({ period }: DashboardContentProps) {
               variant={period === item.value ? "default" : "outline"}
             >
               <Link
-                href={item.value === "all" ? "/" : `/?period=${item.value}`}
+                href={
+                  item.value === "all"
+                    ? "/"
+                    : { pathname: "/", query: { period: item.value } }
+                }
               >
                 {item.label}
               </Link>

@@ -15,9 +15,10 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "prepare": "husky",
-    "deploy:vinext": "vinext-cloudflare deploy"
+    "deploy:vinext": "vinext-cloudflare deploy",
+    "i18n:check": "node scripts/check-messages.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -26,6 +27,7 @@
     "cn": "^0.5.2",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
+    "next-intl": "^4.17.4",
     "next-themes": "^0.4.6",
     "radix-ui": "^1.9.1",
     "react": "19.3.1",

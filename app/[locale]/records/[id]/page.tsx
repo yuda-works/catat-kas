@@ -1,8 +1,10 @@
-import { notFound, redirect } from "next/navigation"
+import { notFound } from "next/navigation"
 import { connection } from "next/server"
+import { getLocale } from "next-intl/server"
 import { Suspense } from "react"
 
 import { RecordDetailContent } from "@/components/records/record-detail-content"
+import { redirect } from "@/i18n/navigation"
 import { isAuthenticated } from "@/lib/auth"
 import {
   getPaymentsByRecord,
@@ -20,7 +22,7 @@ async function RecordDetailPageContent({ params }: PageProps) {
   const { id } = await params
 
   if (!(await isAuthenticated())) {
-    redirect("/login")
+    redirect({ href: "/login", locale: await getLocale() })
   }
 
   const record = await getRecordDetail(id)

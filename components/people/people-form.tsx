@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useActionState, useEffect } from "react"
 import { toast } from "sonner"
 
@@ -23,6 +24,8 @@ export function PeopleForm({
   person: Person | null
   onSuccess: () => void
 }) {
+  const t = useTranslations("ui")
+
   const action = person ? updatePersonAction : createPersonAction
 
   const [state, formAction, isPending] = useActionState(action, initialState)
@@ -39,11 +42,11 @@ export function PeopleForm({
       {person && <input type="hidden" name="id" value={person.id} />}
 
       <div className="space-y-2">
-        <Label htmlFor="name">Nama pihak</Label>
+        <Label htmlFor="name">{t("namaPihak")}</Label>
         <Input
           id="name"
           name="name"
-          placeholder="Masukkan nama pihak"
+          placeholder={t("masukkanNamaPihak")}
           defaultValue={person?.name ?? ""}
           required
         />
@@ -53,12 +56,12 @@ export function PeopleForm({
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="phone">Nomor telepon</Label>
+        <Label htmlFor="phone">{t("nomorTelepon")}</Label>
         <Input
           id="phone"
           name="phone"
           type="tel"
-          placeholder="Masukkan nomor telepon"
+          placeholder={t("masukkanNomorTelepon")}
           defaultValue={person?.phone ?? ""}
         />
         {state.errors?.phone && (
@@ -67,11 +70,11 @@ export function PeopleForm({
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="notes">Catatan</Label>
+        <Label htmlFor="notes">{t("catatan")}</Label>
         <Textarea
           id="notes"
           name="notes"
-          placeholder="Catatan tambahan (opsional)"
+          placeholder={t("catatanTambahanOpsional")}
           defaultValue={person?.notes ?? ""}
           rows={3}
         />
@@ -91,15 +94,15 @@ export function PeopleForm({
           onClick={onSuccess}
           disabled={isPending}
         >
-          Batal
+          {t("batal")}
         </Button>
 
         <Button type="submit" disabled={isPending}>
           {isPending
-            ? "Menyimpan..."
+            ? t("menyimpan")
             : person
-              ? "Simpan Perubahan"
-              : "Tambah Pihak"}
+              ? t("simpanPerubahan")
+              : t("tambahPihak")}
         </Button>
       </div>
     </form>

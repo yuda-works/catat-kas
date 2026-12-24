@@ -1,3 +1,5 @@
+import { useLocale, useTranslations } from "next-intl"
+
 import { Card, CardContent } from "@/components/ui/card"
 import { formatRupiah } from "@/lib/formatters"
 
@@ -16,15 +18,19 @@ export function RepaymentProgress({
   debt,
   receivable,
 }: RepaymentProgressProps) {
+  const locale = useLocale()
+
+  const t = useTranslations("ui")
+
   const progressItems = [
     {
-      title: "Progres Pelunasan Utang",
+      title: t("progresPelunasanUtang"),
       paid: debt.paid,
       total: debt.total,
       color: "bg-chart-1",
     },
     {
-      title: "Progres Pelunasan Tagihan / Piutang",
+      title: t("progresPelunasanTagihanPiutang"),
       paid: receivable.paid,
       total: receivable.total,
       color: "bg-chart-2",
@@ -44,8 +50,10 @@ export function RepaymentProgress({
                 <div>
                   <h3 className="text-sm font-semibold">{item.title}</h3>
                   <p className="text-muted-foreground mt-1 text-xs">
-                    {formatRupiah(item.paid)} dari {formatRupiah(item.total)}{" "}
-                    lunas
+                    {t("progressSummary", {
+                      paid: formatRupiah(item.paid, locale),
+                      total: formatRupiah(item.total, locale),
+                    })}
                   </p>
                 </div>
 

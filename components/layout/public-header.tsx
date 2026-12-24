@@ -1,8 +1,14 @@
-import { WalletCards } from "lucide-react"
+"use client"
 
+import { WalletCards } from "lucide-react"
+import { useTranslations } from "next-intl"
+
+import { LanguageSelect } from "@/components/layout/language-select"
 import { ThemeSelect } from "@/components/layout/theme-select"
 
 export function PublicHeader() {
+  const t = useTranslations("ui")
+
   return (
     <header className="bg-background text-foreground sticky top-0 z-50 border-b">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -13,11 +19,14 @@ export function PublicHeader() {
           <div>
             <p className="text-sm font-bold">CatatKas</p>
             <p className="text-muted-foreground text-[10px]">
-              Pencatatan Utang & Piutang
+              {t("pencatatanUtangPiutang")}
             </p>
           </div>
         </div>
-        <ThemeSelect />
+        <div className="flex items-center gap-2">
+          <LanguageSelect />
+          <ThemeSelect />
+        </div>
       </div>
     </header>
   )
