@@ -3,6 +3,7 @@ import "../globals.css"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono, Inter } from "next/font/google"
 import { notFound } from "next/navigation"
+import Script from "next/script"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import {
   getMessages,
@@ -10,7 +11,7 @@ import {
   setRequestLocale,
 } from "next-intl/server"
 
-import { ThemeProvider } from "@/components/theme-provider"
+import { ThemeInit, ThemeProvider } from "@/components/theme-provider"
 import { routing } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
 
@@ -66,6 +67,9 @@ export default async function RootLayout({
       )}
     >
       <body className="bg-background text-foreground flex min-h-full flex-col">
+        <ThemeInit>
+          <Script src="/theme-init.js" strategy="beforeInteractive" />
+        </ThemeInit>
         <NextIntlClientProvider
           locale={locale}
           messages={messages}
