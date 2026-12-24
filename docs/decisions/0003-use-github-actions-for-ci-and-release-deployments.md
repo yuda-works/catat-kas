@@ -14,7 +14,7 @@ CatatKas is deployed to Cloudflare Workers and its source is hosted in GitHub. C
 
 ## Decision
 
-Use GitHub Actions to run lint, Next.js route type generation, TypeScript checks, and the vinext Cloudflare build on pushes and pull requests. Deploy production from a published, non-prerelease GitHub Release. The release workflow repeats lint and type checks before deployment.
+Use GitHub Actions to run lint, Next.js route type generation, TypeScript checks, and the vinext Cloudflare build on branch pushes and pull requests. Tag pushes do not trigger CI. Deploy production from a published, non-prerelease GitHub Release. The release workflow repeats lint and type checks before deployment.
 
 Store the Cloudflare API token and account ID as GitHub Actions repository secrets. Store the public Supabase URL and publishable key as repository Actions variables. The account ID selects the deployment account; vinext embeds `NEXT_PUBLIC_*` values at build time. Limit the API token to the YudaWorks account with Worker deployment permissions. Custom domain changes are managed in the Cloudflare dashboard, not by release deployments.
 
