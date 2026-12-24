@@ -35,7 +35,7 @@ export function AppHeader({ people }: { people: Person[] }) {
           <Button asChild size="sm" variant={isDashboard ? "default" : "ghost"}>
             <Link href="/" aria-current={isDashboard ? "page" : undefined}>
               <LayoutDashboard className="size-4" />
-              <span className="hidden sm:inline">Dashboard</span>
+              <span className="hidden sm:inline">Dasbor</span>
             </Link>
           </Button>
 
@@ -51,7 +51,7 @@ export function AppHeader({ people }: { people: Person[] }) {
               }
             >
               <List className="size-4" />
-              <span className="hidden sm:inline">Daftar Catatan</span>
+              <span className="hidden sm:inline">Catatan</span>
             </Link>
           </Button>
 

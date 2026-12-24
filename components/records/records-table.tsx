@@ -114,9 +114,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
     <main className="space-y-6 p-6">
       <div>
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Daftar Catatan
-          </h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Catatan</h1>
           <p className="text-muted-foreground text-sm">
             Kelola seluruh catatan utang dan piutang.
           </p>
