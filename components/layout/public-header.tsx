@@ -1,0 +1,24 @@
+import { WalletCards } from "lucide-react"
+
+import { ThemeSelect } from "@/components/layout/theme-select"
+
+export function PublicHeader() {
+  return (
+    <header className="bg-background text-foreground sticky top-0 z-50 border-b">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="flex items-center gap-3">
+          <div className="bg-primary text-primary-foreground flex size-9 items-center justify-center rounded-lg">
+            <WalletCards aria-hidden="true" className="size-5" />
+          </div>
+          <div>
+            <p className="text-sm font-bold">CatatKas</p>
+            <p className="text-muted-foreground text-[10px]">
+              Pencatatan Utang & Piutang
+            </p>
+          </div>
+        </div>
+        <ThemeSelect />
+      </div>
+    </header>
+  )
+}
