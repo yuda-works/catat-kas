@@ -10,6 +10,15 @@ import { RecordDialog } from "@/components/records/record-dialog"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuRadioGroup,
@@ -99,7 +108,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
   ]
 
   return (
-    <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6">
+    <main className="mx-auto w-full max-w-7xl min-w-0 space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6">
       <div>
         <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
           {t("catatan")}
@@ -176,11 +185,13 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
 
       <div className="space-y-3 md:hidden">
         {filteredRecords.length === 0 ? (
-          <div className="text-muted-foreground rounded-md border p-6 text-center text-sm">
-            {records.length === 0
-              ? t("belumAdaCatatanUtangAtauPiutang")
-              : t("catatanYangDicariTidakDitemukan")}
-          </div>
+          <Card size="sm">
+            <CardContent className="text-muted-foreground py-2 text-center text-sm">
+              {records.length === 0
+                ? t("belumAdaCatatanUtangAtauPiutang")
+                : t("catatanYangDicariTidakDitemukan")}
+            </CardContent>
+          </Card>
         ) : (
           paginatedRecords.map((record) => {
             const totalPaid = record.payments.reduce(
@@ -195,12 +206,9 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                 : 0
 
             return (
-              <div
-                key={record.id}
-                className="bg-card space-y-3 rounded-lg border p-4 shadow-xs"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
+              <Card key={record.id} size="sm">
+                <CardHeader>
+                  <CardTitle className="min-w-0">
                     <Link
                       href={{
                         pathname: "/records/[id]",
@@ -210,56 +218,60 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                     >
                       {record.title}
                     </Link>
-                    <p className="text-muted-foreground truncate text-xs">
-                      {record.person?.name ?? t("pihakTidakDitemukan")}
+                  </CardTitle>
+                  <CardDescription className="truncate text-xs">
+                    {record.person?.name ?? t("pihakTidakDitemukan")}
+                  </CardDescription>
+                  <CardAction>
+                    <RecordActions
+                      record={record}
+                      people={people}
+                      paid={totalPaid}
+                    />
+                  </CardAction>
+                </CardHeader>
+
+                <CardContent className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Badge
+                        className={
+                          record.type === "debt" ? "bg-red-500" : "bg-green-500"
+                        }
+                      >
+                        {record.type === "debt" ? t("utang") : t("piutang")}
+                      </Badge>
+                      <Badge className={isPaid ? "bg-green-500" : "bg-red-500"}>
+                        {isPaid ? t("lunas") : t("belumLunas")}
+                      </Badge>
+                    </div>
+                    <span className="text-base font-semibold tabular-nums">
+                      {formatRupiah(totalAmount, locale)}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div
+                      className="bg-muted h-2 overflow-hidden rounded-full"
+                      role="progressbar"
+                      aria-label={t("progresUntuk", { title: record.title })}
+                      aria-valuenow={percentage}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                    >
+                      <div
+                        className={`h-full rounded-full ${isPaid ? "bg-green-500" : "bg-primary"}`}
+                        style={{ width: `${percentage}%` }}
+                      />
+                    </div>
+                    <p className="text-muted-foreground text-xs tabular-nums">
+                      {formatRupiah(totalPaid, locale)} /{" "}
+                      {formatRupiah(totalAmount, locale)}
                     </p>
                   </div>
-                  <RecordActions
-                    record={record}
-                    people={people}
-                    paid={totalPaid}
-                  />
-                </div>
+                </CardContent>
 
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <Badge
-                      className={
-                        record.type === "debt" ? "bg-red-500" : "bg-green-500"
-                      }
-                    >
-                      {record.type === "debt" ? t("utang") : t("piutang")}
-                    </Badge>
-                    <Badge className={isPaid ? "bg-green-500" : "bg-red-500"}>
-                      {isPaid ? t("lunas") : t("belumLunas")}
-                    </Badge>
-                  </div>
-                  <span className="text-base font-semibold tabular-nums">
-                    {formatRupiah(totalAmount, locale)}
-                  </span>
-                </div>
-
-                <div className="space-y-1.5">
-                  <div
-                    className="bg-muted h-2 overflow-hidden rounded-full"
-                    role="progressbar"
-                    aria-label={t("progresUntuk", { title: record.title })}
-                    aria-valuenow={percentage}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                  >
-                    <div
-                      className={`h-full rounded-full ${isPaid ? "bg-green-500" : "bg-primary"}`}
-                      style={{ width: `${percentage}%` }}
-                    />
-                  </div>
-                  <p className="text-muted-foreground text-xs tabular-nums">
-                    {formatRupiah(totalPaid, locale)} /{" "}
-                    {formatRupiah(totalAmount, locale)}
-                  </p>
-                </div>
-
-                <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 border-t pt-2 text-xs">
+                <CardFooter className="text-muted-foreground flex-wrap justify-between gap-2 border-t text-xs">
                   <span>
                     {t("tanggal")}:{" "}
                     {formatDate(record.transaction_date, locale)}
@@ -267,14 +279,14 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                   <span>
                     {t("jatuhTempo2")}: {formatDate(record.due_date, locale)}
                   </span>
-                </div>
-              </div>
+                </CardFooter>
+              </Card>
             )
           })
         )}
       </div>
 
-      <div className="hidden rounded-md border md:block">
+      <div className="hidden overflow-x-auto rounded-md border md:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -283,9 +295,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
               <TableHead>{t("jenis")}</TableHead>
               <TableHead>{t("status2")}</TableHead>
               <TableHead>{t("progresPembayaran")}</TableHead>
-              <TableHead className="hidden xl:table-cell">
-                {t("tanggal")}
-              </TableHead>
+              <TableHead>{t("tanggal")}</TableHead>
               <TableHead>{t("jatuhTempo2")}</TableHead>
               <TableHead className="text-right">{t("nominal")}</TableHead>
               <TableHead>{t("actionsLabel")}</TableHead>
@@ -352,7 +362,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                     </TableCell>
 
                     <TableCell>
-                      <div className="w-28 space-y-1.5 lg:w-32 xl:w-40">
+                      <div className="min-w-28 space-y-1.5 lg:min-w-32 xl:min-w-40">
                         <div
                           className="bg-muted h-2 overflow-hidden rounded-full"
                           role="progressbar"
@@ -375,7 +385,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                       </div>
                     </TableCell>
 
-                    <TableCell className="hidden xl:table-cell">
+                    <TableCell>
                       {formatDate(record.transaction_date, locale)}
                     </TableCell>
 
@@ -398,6 +408,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
           </TableBody>
         </Table>
       </div>
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 text-sm">
           <span className="text-muted-foreground">{t("barisPerHalaman")}</span>

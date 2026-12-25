@@ -9,6 +9,14 @@ import { deletePersonAction } from "@/app/people/actions"
 import { PeopleDialog } from "@/components/people/people-dialog"
 import { Button } from "@/components/ui/button"
 import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuRadioGroup,
@@ -124,25 +132,24 @@ export function PeopleTable({ people }: PeopleTableProps) {
 
       <div className="space-y-3 md:hidden">
         {filteredPeople.length === 0 ? (
-          <div className="text-muted-foreground rounded-md border p-6 text-center text-sm">
-            {search.trim()
-              ? t("pihakYangDicariTidakDitemukan")
-              : t("belumAdaDataPihak")}
-          </div>
+          <Card size="sm">
+            <CardContent className="text-muted-foreground py-2 text-center text-sm">
+              {search.trim()
+                ? t("pihakYangDicariTidakDitemukan")
+                : t("belumAdaDataPihak")}
+            </CardContent>
+          </Card>
         ) : (
           paginatedPeople.map((person) => (
-            <div
-              key={person.id}
-              className="bg-card space-y-2 rounded-lg border p-4 shadow-xs"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="truncate font-semibold">{person.name}</p>
-                  <p className="text-muted-foreground text-xs">
-                    {person.phone || "-"}
-                  </p>
-                </div>
-                <div className="flex shrink-0 gap-2">
+            <Card key={person.id} size="sm">
+              <CardHeader>
+                <CardTitle className="truncate font-semibold">
+                  {person.name}
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  {person.phone || "-"}
+                </CardDescription>
+                <CardAction className="flex shrink-0 gap-2">
                   <Button
                     variant="outline"
                     size="sm"
@@ -158,14 +165,16 @@ export function PeopleTable({ people }: PeopleTableProps) {
                   >
                     {t("hapus")}
                   </Button>
-                </div>
-              </div>
+                </CardAction>
+              </CardHeader>
               {person.notes && (
-                <p className="text-muted-foreground line-clamp-2 text-xs">
-                  {person.notes}
-                </p>
+                <CardContent>
+                  <p className="text-muted-foreground line-clamp-2 text-xs">
+                    {person.notes}
+                  </p>
+                </CardContent>
               )}
-            </div>
+            </Card>
           ))
         )}
       </div>
