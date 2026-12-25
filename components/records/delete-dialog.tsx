@@ -35,13 +35,19 @@ export function DeleteDialog({
     form.set("id", id)
     form.set("kind", kind)
     startTransition(async () => {
-      const result = await deleteItemAction({}, form)
-      if (result.success) {
-        setMessage("")
-        toast.success(result.message)
-        onOpenChange(false)
-        onDeleted?.()
-      } else setMessage(result.message ?? "")
+      try {
+        const result = await deleteItemAction({}, form)
+        if (result.success) {
+          setMessage("")
+          toast.success(result.message)
+          onOpenChange(false)
+          onDeleted?.()
+        } else {
+          setMessage(result.message ?? "")
+        }
+      } catch {
+        setMessage(t("deleteFailed"))
+      }
     })
   }
   return (
