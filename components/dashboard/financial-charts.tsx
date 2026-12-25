@@ -69,7 +69,7 @@ export function FinancialCharts({
 
   return (
     <section className="grid gap-4 lg:grid-cols-[1.8fr_1fr]">
-      <Card className="shadow-sm">
+      <Card className="min-w-0 shadow-sm">
         <CardHeader>
           <CardTitle className="text-sm">
             {t("perbandinganSisaUtangVsPiutang")}
@@ -87,7 +87,7 @@ export function FinancialCharts({
               )}
             />
           ) : (
-            <div className="h-64">
+            <div className="h-56 sm:h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={comparisonData}>
                   <CartesianGrid
@@ -137,7 +137,7 @@ export function FinancialCharts({
         </CardContent>
       </Card>
 
-      <Card className="shadow-sm">
+      <Card className="min-w-0 shadow-sm">
         <CardHeader>
           <CardTitle className="text-sm">
             {t("distribusiStatusCatatan")}
@@ -153,7 +153,7 @@ export function FinancialCharts({
               message={t("distribusiStatusAkanTersediaSetelahTransaksiDicatat")}
             />
           ) : (
-            <div className="h-64">
+            <div className="h-56 sm:h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie

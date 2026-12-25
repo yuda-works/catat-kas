@@ -106,7 +106,9 @@ export function PeopleTable({ people }: PeopleTableProps) {
           />
         </div>
 
-        <Button onClick={handleAdd}>{t("tambahPihak")}</Button>
+        <Button onClick={handleAdd} className="w-full sm:w-auto">
+          {t("tambahPihak")}
+        </Button>
       </div>
 
       <div className="flex items-center justify-between">
@@ -120,7 +122,55 @@ export function PeopleTable({ people }: PeopleTableProps) {
         </p>
       </div>
 
-      <div className="rounded-md border">
+      <div className="space-y-3 md:hidden">
+        {filteredPeople.length === 0 ? (
+          <div className="text-muted-foreground rounded-md border p-6 text-center text-sm">
+            {search.trim()
+              ? t("pihakYangDicariTidakDitemukan")
+              : t("belumAdaDataPihak")}
+          </div>
+        ) : (
+          paginatedPeople.map((person) => (
+            <div
+              key={person.id}
+              className="bg-card space-y-2 rounded-lg border p-4 shadow-xs"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="truncate font-semibold">{person.name}</p>
+                  <p className="text-muted-foreground text-xs">
+                    {person.phone || "-"}
+                  </p>
+                </div>
+                <div className="flex shrink-0 gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleEdit(person)}
+                  >
+                    {t("edit")}
+                  </Button>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    disabled={isPending}
+                    onClick={() => handleDelete(person.id)}
+                  >
+                    {t("hapus")}
+                  </Button>
+                </div>
+              </div>
+              {person.notes && (
+                <p className="text-muted-foreground line-clamp-2 text-xs">
+                  {person.notes}
+                </p>
+              )}
+            </div>
+          ))
+        )}
+      </div>
+
+      <div className="hidden rounded-md border md:block">
         <Table>
           <TableHeader>
             <TableRow>

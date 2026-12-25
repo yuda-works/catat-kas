@@ -49,7 +49,7 @@ export function DashboardActivity({
 
   return (
     <section className="grid gap-4 md:grid-cols-2">
-      <Card className="shadow-sm">
+      <Card className="min-w-0 shadow-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-sm">
             <CalendarClock className="text-muted-foreground size-4" />

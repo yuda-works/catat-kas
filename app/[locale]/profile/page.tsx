@@ -22,7 +22,7 @@ async function ProfileContent() {
   return (
     <>
       <AppHeader people={people} />
-      <main className="space-y-6 p-6">
+      <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6">
         <h1 className="text-2xl font-semibold">{t("profile")}</h1>
         <ProfileForm
           name={
@@ -39,7 +39,11 @@ async function ProfileContent() {
 
 export default function ProfilePage() {
   return (
-    <Suspense fallback={<main className="p-6" />}>
+    <Suspense
+      fallback={
+        <main className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 sm:py-6" />
+      }
+    >
       <ProfileContent />
     </Suspense>
   )

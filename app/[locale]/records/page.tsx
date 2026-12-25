@@ -30,7 +30,7 @@ export default function RecordsPage() {
   return (
     <Suspense
       fallback={
-        <main className="space-y-6 p-6">
+        <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6">
           <div className="bg-muted h-8 w-40 animate-pulse rounded-md" />
           <div className="bg-muted h-10 w-full animate-pulse rounded-md" />
           <div className="bg-muted h-48 animate-pulse rounded-md" />

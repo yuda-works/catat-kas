@@ -208,9 +208,9 @@ export async function DashboardContent({ period }: DashboardContentProps) {
     .slice(0, 5)
 
   return (
-    <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6">
+    <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-5 sm:px-6 sm:py-6">
       <div>
-        <h1 className="text-xl font-bold tracking-tight">
+        <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
           {t("dasborRingkasan")}
         </h1>
         <p className="text-muted-foreground mt-1 text-sm">
@@ -218,7 +218,7 @@ export async function DashboardContent({ period }: DashboardContentProps) {
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <p className="text-sm font-medium">{t("periodeLaporan")}</p>
 
         <div className="flex flex-wrap gap-2">

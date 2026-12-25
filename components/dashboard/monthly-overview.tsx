@@ -34,7 +34,7 @@ export function MonthlyOverview({ monthlyData }: MonthlyOverviewProps) {
   const t = useTranslations("ui")
 
   return (
-    <Card className="shadow-sm">
+    <Card className="min-w-0 shadow-sm">
       <CardHeader>
         <CardTitle className="text-sm">
           {t("rekapBulananBerdasarkanJatuhTempo")}
@@ -57,7 +57,7 @@ export function MonthlyOverview({ monthlyData }: MonthlyOverviewProps) {
             </p>
           </div>
         ) : (
-          <div className="h-64">
+          <div className="h-56 sm:h-64">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={monthlyData}>
                 <CartesianGrid

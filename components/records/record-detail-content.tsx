@@ -66,7 +66,7 @@ export function RecordDetailContent({
         : t("belumDibayar")
 
   return (
-    <main className="space-y-6 p-6">
+    <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6">
       <div className="space-y-4">
         <Button asChild variant="ghost" size="sm">
           <Link href="/records">
@@ -75,9 +75,9 @@ export function RecordDetailContent({
           </Link>
         </Button>
 
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
               {record.title}
             </h1>
             <p className="text-muted-foreground text-sm">
@@ -85,7 +85,7 @@ export function RecordDetailContent({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge variant={remaining === 0 ? "default" : "outline"}>
               {status}
             </Badge>
@@ -98,7 +98,7 @@ export function RecordDetailContent({
               onDeleted={() => router.push("/records")}
             />
             {remaining > 0 && (
-              <Button onClick={() => setPaymentDialogOpen(true)}>
+              <Button size="sm" onClick={() => setPaymentDialogOpen(true)}>
                 {t("tambahPembayaran")}
               </Button>
             )}
@@ -106,7 +106,7 @@ export function RecordDetailContent({
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader>
             <CardTitle className="text-muted-foreground text-sm font-medium">
@@ -203,7 +203,45 @@ export function RecordDetailContent({
           <CardTitle>{t("riwayatPembayaran")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="rounded-md border">
+          <div className="space-y-3 md:hidden">
+            {payments.length === 0 ? (
+              <p className="text-muted-foreground rounded-md border p-6 text-center text-sm">
+                {t("belumAdaPembayaran")}
+              </p>
+            ) : (
+              payments.map((payment) => (
+                <div
+                  key={payment.id}
+                  className="space-y-2 rounded-md border p-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-muted-foreground text-xs">
+                      {formatDate(payment.payment_date, locale)}
+                    </span>
+                    <span className="font-semibold tabular-nums">
+                      {formatRupiah(Number(payment.amount), locale)}
+                    </span>
+                  </div>
+                  {payment.notes && (
+                    <p className="text-muted-foreground text-xs">
+                      {payment.notes}
+                    </p>
+                  )}
+                  <div className="flex justify-end">
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => setDeletePaymentId(payment.id)}
+                    >
+                      {t("deletePayment")}
+                    </Button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="hidden rounded-md border md:block">
             <Table>
               <TableHeader>
                 <TableRow>

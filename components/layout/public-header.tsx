@@ -11,8 +11,8 @@ export function PublicHeader() {
 
   return (
     <header className="bg-background text-foreground sticky top-0 z-50 border-b">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:h-16 sm:gap-4 sm:px-6">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <div className="bg-primary text-primary-foreground flex size-9 items-center justify-center rounded-lg">
             <WalletCards aria-hidden="true" className="size-5" />
           </div>
@@ -23,7 +23,7 @@ export function PublicHeader() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <LanguageSelect />
           <ThemeSelect />
         </div>

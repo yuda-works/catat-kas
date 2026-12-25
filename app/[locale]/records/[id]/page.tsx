@@ -52,7 +52,7 @@ export default function RecordDetailPage({ params }: PageProps) {
   return (
     <Suspense
       fallback={
-        <main className="container mx-auto space-y-4 p-6">
+        <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6">
           <div className="bg-muted h-8 w-48 animate-pulse rounded" />
           <div className="bg-muted h-32 animate-pulse rounded-lg" />
           <div className="bg-muted h-48 animate-pulse rounded-lg" />

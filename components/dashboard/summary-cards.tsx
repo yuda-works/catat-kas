@@ -93,7 +93,7 @@ export function SummaryCards({
                   {item.title}
                 </p>
 
-                <p className="mt-2 text-xl font-bold tracking-tight">
+                <p className="mt-2 text-lg font-bold tracking-tight tabular-nums sm:text-xl">
                   {"isCount" in item && item.isCount
                     ? item.value
                     : formatRupiah(item.value, locale)}
