@@ -1,6 +1,13 @@
 "use client"
 
-import { LayoutDashboard, List, LogOut, Users, WalletCards } from "lucide-react"
+import {
+  LayoutDashboard,
+  List,
+  LogOut,
+  UserRound,
+  Users,
+  WalletCards,
+} from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 
 import { HeaderAddRecord } from "@/components/layout/header-add-record"
@@ -72,6 +79,15 @@ export function AppHeader({ people }: { people: Person[] }) {
           <LanguageSelect />
           <ThemeSelect />
 
+          <Button asChild size="icon" variant="ghost">
+            <Link
+              href="/profile"
+              title={t("profile")}
+              aria-label={t("profile")}
+            >
+              <UserRound className="size-4" />
+            </Link>
+          </Button>
           <form action={`/${locale}/logout`} method="POST">
             <Button
               type="submit"

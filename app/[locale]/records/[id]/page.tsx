@@ -10,6 +10,7 @@ import {
   getPaymentsByRecord,
   getPaymentSummary,
 } from "@/lib/repositories/payments"
+import { getPeople } from "@/lib/repositories/people"
 import { getRecordDetail } from "@/lib/repositories/records"
 
 type PageProps = {
@@ -31,9 +32,10 @@ async function RecordDetailPageContent({ params }: PageProps) {
     notFound()
   }
 
-  const [payments, totalPaid] = await Promise.all([
+  const [payments, totalPaid, people] = await Promise.all([
     getPaymentsByRecord(id),
     getPaymentSummary(id),
+    getPeople(),
   ])
 
   return (
@@ -41,6 +43,7 @@ async function RecordDetailPageContent({ params }: PageProps) {
       record={record}
       payments={payments}
       totalPaid={totalPaid}
+      people={people}
     />
   )
 }

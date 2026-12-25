@@ -4,7 +4,9 @@ import { ArrowLeft } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { useState } from "react"
 
+import { DeleteDialog } from "@/components/records/delete-dialog"
 import { PaymentDialog } from "@/components/records/payment-dialog"
+import { RecordActions } from "@/components/records/record-actions"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -20,12 +22,14 @@ import { Link } from "@/i18n/navigation"
 import { useRouter } from "@/i18n/navigation"
 import { formatRupiah } from "@/lib/formatters"
 import type { Payment } from "@/lib/repositories/payments"
+import type { Person } from "@/lib/repositories/people"
 import type { RecordDetail } from "@/lib/repositories/records"
 
 type Props = {
   record: RecordDetail
   payments: Payment[]
   totalPaid: number
+  people: Person[]
 }
 
 function formatDate(value: string, locale: string) {
@@ -36,13 +40,19 @@ function formatDate(value: string, locale: string) {
   }).format(new Date(`${value}T00:00:00`))
 }
 
-export function RecordDetailContent({ record, payments, totalPaid }: Props) {
+export function RecordDetailContent({
+  record,
+  payments,
+  totalPaid,
+  people,
+}: Props) {
   const locale = useLocale()
 
   const t = useTranslations("ui")
 
   const router = useRouter()
   const [paymentDialogOpen, setPaymentDialogOpen] = useState(false)
+  const [deletePaymentId, setDeletePaymentId] = useState<string | null>(null)
   const totalAmount = Number(record.total_amount)
   const remaining = Math.max(0, totalAmount - totalPaid)
   const progress =
@@ -80,6 +90,13 @@ export function RecordDetailContent({ record, payments, totalPaid }: Props) {
               {status}
             </Badge>
 
+            <RecordActions
+              record={record}
+              people={people}
+              paid={totalPaid}
+              detail
+              onDeleted={() => router.push("/records")}
+            />
             {remaining > 0 && (
               <Button onClick={() => setPaymentDialogOpen(true)}>
                 {t("tambahPembayaran")}
@@ -193,13 +210,14 @@ export function RecordDetailContent({ record, payments, totalPaid }: Props) {
                   <TableHead>{t("tanggal")}</TableHead>
                   <TableHead>{t("catatan")}</TableHead>
                   <TableHead className="text-right">{t("nominal")}</TableHead>
+                  <TableHead>{t("actionsLabel")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {payments.length === 0 ? (
                   <TableRow>
                     <TableCell
-                      colSpan={3}
+                      colSpan={4}
                       className="text-muted-foreground h-24 text-center"
                     >
                       {t("belumAdaPembayaran")}
@@ -215,6 +233,15 @@ export function RecordDetailContent({ record, payments, totalPaid }: Props) {
                       <TableCell className="text-right font-medium tabular-nums">
                         {formatRupiah(Number(payment.amount), locale)}
                       </TableCell>
+                      <TableCell>
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          onClick={() => setDeletePaymentId(payment.id)}
+                        >
+                          {t("deletePayment")}
+                        </Button>
+                      </TableCell>
                     </TableRow>
                   ))
                 )}
@@ -224,6 +251,16 @@ export function RecordDetailContent({ record, payments, totalPaid }: Props) {
         </CardContent>
       </Card>
 
+      {deletePaymentId && (
+        <DeleteDialog
+          id={deletePaymentId}
+          kind="payment"
+          open
+          onOpenChange={(open) => {
+            if (!open) setDeletePaymentId(null)
+          }}
+        />
+      )}
       <PaymentDialog
         recordId={record.id}
         remainingBalance={remaining}

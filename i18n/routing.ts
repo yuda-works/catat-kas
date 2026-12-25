@@ -12,5 +12,6 @@ export const routing = defineRouting({
     "/records": { id: "/catatan" },
     "/records/[id]": { id: "/catatan/[id]" },
     "/people": { id: "/pihak" },
+    "/profile": { id: "/profil" },
   },
 })

@@ -11,32 +11,43 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import type { Person } from "@/lib/repositories/people"
-
-type RecordDialogProps = {
-  people: Person[]
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
+import type { Record as FinancialRecord } from "@/lib/repositories/records"
 
 export function RecordDialog({
   people,
   open,
   onOpenChange,
-}: RecordDialogProps) {
+  record,
+  paid = 0,
+}: {
+  people: Person[]
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  record?: FinancialRecord
+  paid?: number
+}) {
   const t = useTranslations("ui")
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{t("tambahCatatan")}</DialogTitle>
+          <DialogTitle>
+            {record ? t("editRecord") : t("tambahCatatan")}
+          </DialogTitle>
           <DialogDescription>
-            {t("masukkanInformasiUtangAtauPiutangBaru")}
+            {record
+              ? t("editRecordHelp")
+              : t("masukkanInformasiUtangAtauPiutangBaru")}
           </DialogDescription>
         </DialogHeader>
-
         {open && (
-          <RecordForm people={people} onSuccess={() => onOpenChange(false)} />
+          <RecordForm
+            people={people}
+            record={record}
+            paid={paid}
+            valueLocked={!!record && paid >= record.total_amount}
+            onSuccess={() => onOpenChange(false)}
+          />
         )}
       </DialogContent>
     </Dialog>

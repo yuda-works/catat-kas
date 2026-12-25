@@ -13,6 +13,7 @@ export async function getPaymentsByRecord(recordId: string) {
     .from("payments")
     .select("*")
     .eq("record_id", recordId)
+    .is("deleted_at", null)
     .order("payment_date", { ascending: false })
 
   if (error) {
@@ -62,6 +63,7 @@ export async function getPaymentSummary(recordId: string) {
     .from("payments")
     .select("amount")
     .eq("record_id", recordId)
+    .is("deleted_at", null)
 
   if (error) {
     throw new Error(`Gagal mengambil ringkasan pembayaran: ${error.message}`)
@@ -73,4 +75,12 @@ export async function getPaymentSummary(recordId: string) {
   )
 
   return totalPaid
+}
+
+export async function deletePayment(id: string) {
+  const supabase = await createClient()
+  const { data, error } = await supabase.rpc("delete_payment", {
+    p_payment_id: id,
+  })
+  if (error || !data) throw new Error("Gagal menghapus pembayaran.")
 }

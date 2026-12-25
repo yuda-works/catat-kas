@@ -41,6 +41,8 @@ for (const locale of locales) {
       page: 1,
       range: "1–10",
       title: "Example",
+      records: 2,
+      payments: 3,
     })
   }
 }

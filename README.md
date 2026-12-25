@@ -6,9 +6,14 @@ CatatKas is a personal debt and receivables tracker with an Indonesian and Engli
 
 - Sign in with Supabase Auth.
 - Manage people involved in transactions, including search and optional phone numbers.
-- Create debt and receivable records with transaction dates, due dates, and notes.
+- Manage your display name on the profile page.
+- Create one or multiple debt and receivable records with transaction dates, due dates, and notes.
+- Edit record details and delete records with confirmation. Fully paid amounts are locked, and other amounts must cover existing payments.
 - Search and filter records by transaction type and payment status.
-- Record partial or final repayments and review payment history.
+- Record one or multiple repayments, review payment history, and delete payments with confirmation.
+- Export filtered records and their payments to an Excel workbook using the export dialog.
+- Bulk entry saves valid entries independently and leaves failed entries available for correction. Deleted records and payments remain stored for traceability and are excluded from normal totals.
+- See [ADR 0005](docs/decisions/0005-record-lifecycle-bulk-entry-and-export.md) for lifecycle and export decisions.
 - View remaining balances, repayment progress, upcoming or overdue items, and recent activity on the dashboard.
 - Filter dashboard records by all time, the last seven days, the current month, or the current year.
 
@@ -48,7 +53,7 @@ Use the language selector in the header to switch between Bahasa Indonesia and E
 
    Find these values in your Supabase project’s API settings. Keep credentials out of source control; `.env.local` is ignored by Git.
 
-3. Apply the SQL migrations in `supabase/migrations/` to the Supabase project, in timestamp order. They create the application schema and row-level security policies, add payment safeguards, and enforce per-user uniqueness for non-null phone numbers. You can use the Supabase CLI or the SQL Editor. The app expects these migrations to be applied before using the database-backed features.
+3. Apply the SQL migrations in `supabase/migrations/` to the Supabase project, in timestamp order. They create the application schema and row-level security policies, add payment safeguards, enforce per-user uniqueness for non-null phone numbers, and add record and payment soft deletion. You can use the Supabase CLI or the SQL Editor. The app expects these migrations to be applied before using the database-backed features.
 
 4. Create a user in Supabase Authentication, then start the development server:
 

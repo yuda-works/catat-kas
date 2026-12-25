@@ -4,6 +4,8 @@ import { Search } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { useMemo, useState } from "react"
 
+import { ExportDialog } from "@/components/records/export-dialog"
+import { RecordActions } from "@/components/records/record-actions"
 import { RecordDialog } from "@/components/records/record-dialog"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -25,6 +27,11 @@ import {
 } from "@/components/ui/table"
 import { Link } from "@/i18n/navigation"
 import { formatRupiah } from "@/lib/formatters"
+import {
+  filterRecords,
+  type RecordFilter,
+  type RecordStatusFilter,
+} from "@/lib/record-filters"
 import type { Person } from "@/lib/repositories/people"
 import type { RecordWithPerson } from "@/lib/repositories/records"
 
@@ -32,9 +39,6 @@ type RecordsTableProps = {
   records: RecordWithPerson[]
   people: Person[]
 }
-
-type RecordFilter = "all" | "debt" | "receivable"
-type RecordStatusFilter = "all" | "unpaid" | "paid"
 
 function formatDate(value: string | null, locale: string) {
   if (!value) return "-"
@@ -52,38 +56,17 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
   const t = useTranslations("ui")
 
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [exportOpen, setExportOpen] = useState(false)
   const [search, setSearch] = useState("")
   const [filter, setFilter] = useState<RecordFilter>("all")
   const [statusFilter, setStatusFilter] = useState<RecordStatusFilter>("all")
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
 
-  const filteredRecords = useMemo(() => {
-    const keyword = search.trim().toLowerCase()
-
-    return records.filter((record) => {
-      const matchesFilter = filter === "all" || record.type === filter
-
-      const matchesSearch =
-        !keyword ||
-        record.title.toLowerCase().includes(keyword) ||
-        record.person?.name.toLowerCase().includes(keyword)
-
-      const totalPaid = record.payments.reduce(
-        (total, payment) => total + Number(payment.amount),
-        0
-      )
-
-      const isPaid = totalPaid >= Number(record.total_amount)
-
-      const matchesStatus =
-        statusFilter === "all" ||
-        (statusFilter === "paid" && isPaid) ||
-        (statusFilter === "unpaid" && !isPaid)
-
-      return matchesFilter && matchesSearch && matchesStatus
-    })
-  }, [records, search, filter, statusFilter])
+  const filteredRecords = useMemo(
+    () => filterRecords(records, search, filter, statusFilter),
+    [records, search, filter, statusFilter]
+  )
 
   const pageCount = Math.max(1, Math.ceil(filteredRecords.length / pageSize))
   const currentPage = Math.min(page, pageCount)
@@ -142,9 +125,14 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             />
           </div>
 
-          <Button onClick={() => setDialogOpen(true)}>
-            {t("tambahCatatan")}
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={() => setExportOpen(true)}>
+              {t("exportSpreadsheet")}
+            </Button>
+            <Button onClick={() => setDialogOpen(true)}>
+              {t("tambahCatatan")}
+            </Button>
+          </div>
         </div>
 
         <div className="space-y-3">
@@ -198,6 +186,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
               <TableHead>{t("tanggal")}</TableHead>
               <TableHead>{t("jatuhTempo2")}</TableHead>
               <TableHead className="text-right">{t("nominal")}</TableHead>
+              <TableHead>{t("actionsLabel")}</TableHead>
             </TableRow>
           </TableHeader>
 
@@ -205,7 +194,7 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
             {filteredRecords.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={8}
+                  colSpan={9}
                   className="text-muted-foreground h-24 text-center"
                 >
                   {records.length === 0
@@ -293,6 +282,13 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
                     <TableCell className="text-right font-medium tabular-nums">
                       {formatRupiah(Number(record.total_amount), locale)}
                     </TableCell>
+                    <TableCell>
+                      <RecordActions
+                        record={record}
+                        people={people}
+                        paid={totalPaid}
+                      />
+                    </TableCell>
                   </TableRow>
                 )
               })
@@ -358,6 +354,14 @@ export function RecordsTable({ records, people }: RecordsTableProps) {
           </Button>
         </div>
       </div>
+      <ExportDialog
+        records={records}
+        initialSearch={search}
+        initialType={filter}
+        initialStatus={statusFilter}
+        open={exportOpen}
+        onOpenChange={setExportOpen}
+      />
       <RecordDialog
         people={people}
         open={dialogOpen}

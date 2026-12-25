@@ -17,6 +17,7 @@ export type Database = {
       payments: {
         Row: {
           amount: number
+          deleted_at: string | null
           created_at: string
           id: string
           notes: string | null
@@ -27,6 +28,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           amount: number
+          deleted_at?: string | null
           created_at?: string
           id?: string
           notes?: string | null
@@ -36,6 +38,7 @@ export type Database = {
         }
         Update: {
           amount?: number
+          deleted_at?: string | null
           created_at?: string
           id?: string
           notes?: string | null
@@ -83,6 +86,7 @@ export type Database = {
       }
       records: {
         Row: {
+          deleted_at: string | null
           created_at: string
           due_date: string | null
           id: string
@@ -97,6 +101,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          deleted_at?: string | null
           created_at?: string
           due_date?: string | null
           id?: string
@@ -110,6 +115,7 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          deleted_at?: string | null
           created_at?: string
           due_date?: string | null
           id?: string
@@ -137,6 +143,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      delete_payment: { Args: { p_payment_id: string }; Returns: boolean }
       create_payment: {
         Args: {
           p_amount: number

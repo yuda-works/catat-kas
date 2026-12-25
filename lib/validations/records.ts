@@ -41,24 +41,7 @@ export const createRecordSchema = z.object({
     .optional(),
 })
 
-export const updateRecordSchema = z.object({
-  person_id: z.string().uuid("Pihak tidak valid.").optional(),
-  type: recordTypeSchema.optional(),
-  title: z
-    .string()
-    .trim()
-    .min(1, "Judul catatan wajib diisi.")
-    .max(150, "Judul maksimal 150 karakter.")
-    .optional(),
-  transaction_date: dateSchema.optional(),
-  due_date: dateSchema.nullable().optional(),
-  notes: z
-    .string()
-    .trim()
-    .max(1000, "Catatan maksimal 1.000 karakter.")
-    .nullable()
-    .optional(),
-})
+export const updateRecordSchema = createRecordSchema.partial()
 
 export type CreateRecordInput = z.infer<typeof createRecordSchema>
 export type UpdateRecordInput = z.infer<typeof updateRecordSchema>
